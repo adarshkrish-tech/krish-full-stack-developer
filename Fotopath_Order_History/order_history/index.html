@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fotopath — Order History</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="historyPage" class="platform-page">
+    <div class="container platform-shell">
+      <button class="back-link" onclick="resetDemoOrders()">↻ Reset demo orders</button>
+      <div class="platform-head">
+        <div>
+          <span class="tagline">YOUR ORDERS</span>
+          <h1>Order History</h1>
+          <p>Past orders, totals, reorder options and cancellation where allowed.</p>
+        </div>
+      </div>
+      <div id="historyContent"></div>
+      <section id="demoCart" class="panel-card" hidden>
+        <h3>Reorder cart preview</h3>
+        <div id="demoCartContent"></div>
+      </section>
+      <p id="demoMessage" class="demo-message" aria-live="polite"></p>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
