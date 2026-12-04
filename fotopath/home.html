@@ -1,0 +1,2103 @@
+<html>
+<head>
+  <title>Fotopath — Good food, delivered with a little joy</title>
+  <meta name="description" content="Discover delicious dishes, explore local-style restaurants and build your next order with Fotopath.">
+  <meta name="theme-color" content="#171513">
+  <meta property="og:title" content="Fotopath — Good Food. Faster.">
+  <meta property="og:description" content="Your cravings, delivered. Find your next favourite meal with Fotopath.">
+  <meta property="og:image" content="food-banner.jpeg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #fffaf3;
+      color: #292326;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input {
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    header {
+      background-color: black;
+      border-bottom: 1px solid #333;
+      padding: 10px 0;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #page-contact {
+    padding: 40px 20px;
+}
+
+#contactForm {
+    max-width: 600px;
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#contactForm input,
+#contactForm textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#contactForm textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#contactForm button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #e67e22;
+    color: white;
+    cursor: pointer;
+}
+
+    .logo {
+      width: 150px;
+      background-color: #fffaf3;
+      padding: 5px 10px;
+      border-radius: 10px;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 20px;
+    }
+
+    .navlinks a {
+      font-size: 14px;
+      color: white;
+    }
+
+    .navlinks a:hover {
+      color: #f47721;
+    }
+
+    .profile {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    .menu {
+      display: none;
+    }
+
+    .hero {
+      margin-top: 30px;
+      height: 480px;
+      position: relative;
+      border-radius: 25px;
+      overflow: hidden;
+      background-color: #f9e9d4;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: relative;
+      z-index: 0;
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 35px;
+      left: 4%;
+      max-width: 450px;
+      padding: 0;
+      background-color: transparent;
+      border-radius: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 58%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(255,250,243,0.97), rgba(255,250,243,0.82), rgba(255,250,243,0));
+      z-index: 1;
+    }
+
+    .hero-text {
+      z-index: 2;
+    }
+
+    .hero-text h1 {
+      font-size: 46px;
+      line-height: 1.15;
+      color: #292326;
+      margin: 15px 0;
+    }
+
+    .orange {
+      color: #f47721;
+    }
+
+    .hero-text p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #494044;
+    }
+
+    .search {
+      display: flex;
+      gap: 7px;
+      margin-top: 25px;
+    }
+
+    .search input {
+      width: 65%;
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #eee3d8;
+      border-radius: 10px;
+      background-color: white;
+    }
+
+    .search button, .main-button {
+      background-color: #f47721;
+      color: white;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .search button:hover, .main-button:hover {
+      background-color: #d96116;
+    }
+
+    .benefits {
+      margin-top: 22px;
+      font-size: 12px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .benefits span {
+      color: #477b4d;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    .heading {
+      margin-bottom: 25px;
+    }
+
+    .heading h2 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .heading p {
+      color: #77727a;
+      font-size: 14px;
+    }
+
+    .small-title {
+      color: #f47721;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .category {
+      flex: 1;
+      min-width: 100px;
+      padding: 20px 10px;
+      text-align: center;
+      background-color: white;
+      border: 1px solid #eee3d8;
+      border-radius: 18px;
+    }
+
+    .category:hover {
+      border-color: #f47721;
+    }
+
+    .category div {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .category h3 {
+      font-size: 14px;
+      margin: 5px 0;
+    }
+
+    .category p {
+      color: #888;
+      font-size: 11px;
+    }
+
+    .offer {
+      background-color: #35292b;
+      color: white;
+      padding: 30px;
+      border-radius: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .offer h2 {
+      font-size: 28px;
+    }
+
+    .offer p {
+      color: #ddd0d0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .offer-code {
+      border: 1px dashed #ffc16d;
+      border-radius: 12px;
+      padding: 15px 25px;
+      text-align: center;
+    }
+
+    .offer-code p {
+      margin: 0 0 8px;
+    }
+
+    .offer-code h2 {
+      color: #ffc16d;
+      letter-spacing: 3px;
+      margin: 0;
+    }
+
+    .food-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .food-card {
+      min-width: 0;
+      background-color: white;
+      border: 1px solid #eee3d8;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .food-info {
+      padding: 15px;
+    }
+
+    .food-info h3 {
+      font-size: 17px;
+    }
+
+    .food-info p {
+      color: #77727a;
+      font-size: 12px;
+    }
+
+    .rating {
+      color: #477b4d;
+      font-size: 12px;
+    }
+
+    .food-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #eee3d8;
+      padding-top: 12px;
+    }
+
+    .food-bottom button {
+      background-color: #fff0df;
+      color: #f47721;
+      border: none;
+      border-radius: 8px;
+      font-size: 22px;
+      width: 35px;
+      height: 35px;
+      cursor: pointer;
+    }
+
+    .food-bottom button:hover {
+      background-color: #f47721;
+      color: white;
+    }
+
+    .restaurant-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .restaurant {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px;
+      background-color: white;
+      border: 1px solid #eee3d8;
+      border-radius: 18px;
+    }
+
+    .restaurant:hover {
+      border-color: #f47721;
+    }
+
+    .restaurant-icon {
+      min-width: 65px;
+      height: 65px;
+      background-color: #f9e9d4;
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 30px;
+    }
+
+    .restaurant-picture {
+      width: 65px;
+      height: 65px;
+      border-radius: 15px;
+      object-fit: cover;
+    }
+
+    .restaurant h3 {
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+
+    .restaurant p {
+      font-size: 11px;
+      color: #77727a;
+    }
+
+    .restaurant small {
+      color: #477b4d;
+    }
+
+    .app-section {
+      background-color: #fff0dd;
+      border-radius: 22px;
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .app-section p {
+      color: #766a65;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .app-image {
+      font-size: 65px;
+    }
+
+    footer {
+      background-color: #292326;
+      color: white;
+      padding: 35px 0 20px;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .footer-logo {
+      width: 145px;
+      background-color: white;
+      border-radius: 10px;
+    }
+
+    .footer-content p {
+      color: #c7bbc0;
+      font-size: 12px;
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 50px;
+    }
+
+    .footer-links h4 {
+      color: #ffc16d;
+    }
+
+    .footer-links a {
+      display: block;
+      color: #d1c7cb;
+      font-size: 12px;
+      margin: 12px 0;
+    }
+
+    .copyright {
+      border-top: 1px solid #494044;
+      margin-top: 25px;
+      padding-top: 18px;
+      color: #b4a8ad;
+      font-size: 11px;
+    }
+
+    #message {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #292326;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      z-index: 10;
+    }
+
+    @media screen and (max-width: 800px) {
+      .navlinks {
+        gap: 10px;
+      }
+
+      .navlinks a {
+        font-size: 12px;
+      }
+
+      .food-list, .restaurant-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-text h1 {
+        font-size: 38px;
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
+
+      .logo {
+        width: 120px;
+      }
+
+      .menu {
+        display: block;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 25px;
+        cursor: pointer;
+      }
+
+      .navlinks {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        padding: 10px 0;
+      }
+
+      .navlinks a {
+        padding: 8px;
+        font-size: 14px;
+      }
+
+      .navlinks.show {
+        display: flex;
+      }
+
+      .profile {
+        width: 35px;
+        height: 35px;
+      }
+
+      .hero {
+        height: 550px;
+      }
+
+      .hero img {
+        object-position: 65% center;
+      }
+
+      .hero-text {
+        top: 15px;
+        left: 4%;
+        right: 4%;
+        max-width: none;
+        padding: 0;
+        background-color: transparent;
+      }
+
+      .hero-text h1 {
+        font-size: 35px;
+      }
+
+      .hero-text p {
+        font-size: 13px;
+      }
+
+      .search input {
+        width: 60%;
+      }
+
+      .search button {
+        padding: 10px;
+      }
+
+      section {
+        padding: 25px 0;
+      }
+
+      .heading h2 {
+        font-size: 25px;
+      }
+
+      .category {
+        flex: 1 1 25%;
+        padding: 15px 5px;
+      }
+
+      .category div {
+        font-size: 28px;
+      }
+
+      .offer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+      }
+
+      .offer h2 {
+        font-size: 23px;
+      }
+
+      .food-list, .restaurant-list {
+        grid-template-columns: 1fr;
+      }
+
+      .food-card img {
+        height: 220px;
+      }
+
+      .app-section {
+        padding: 22px;
+      }
+
+      .app-image {
+        display: none;
+      }
+
+      .footer-content {
+        flex-direction: column;
+      }
+
+      .footer-links {
+        gap: 35px;
+      }
+    }
+
+    /* Fotopath refresh */
+    :root{--brand:#f47721;--ink:#292326;--paper:#fffaf3;--line:#f0e4d8;--shadow:0 18px 55px rgba(44,25,12,.13)}
+    html{scroll-behavior:smooth;scroll-padding-top:90px} body{overflow-x:hidden} body.modal-open{overflow:hidden}
+    header{position:sticky;top:0;z-index:50;background:rgba(18,15,15,.94);backdrop-filter:blur(14px)}
+    .logo{transition:transform .35s,filter .35s}.logo:hover{transform:scale(1.04) rotate(-1deg);filter:drop-shadow(0 0 10px #f4772177)}
+    .profile-trigger{display:flex;align-items:center;gap:8px;color:white;background:transparent;border:0;cursor:pointer;font-size:12px}.profile-trigger .profile{object-fit:cover;border:2px solid var(--brand)}
+    #profileNavName{display:inline-block;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+    @media screen and (max-width:600px){#profileNavName{max-width:90px;font-size:11px}.profile-trigger{gap:5px}}
+    .hero{box-shadow:var(--shadow);animation:rise .8s both}.hero-text h1{letter-spacing:-1.8px}.main-button,.search button{font-weight:700;transition:transform .2s,box-shadow .2s}.main-button:hover,.search button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #f4772140}
+    .category{transition:transform .25s,border-color .25s,box-shadow .25s}.category:hover{transform:translateY(-6px);border-color:#f47721;box-shadow:var(--shadow)}
+    .food-card{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}.food-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.food-card img{transition:transform .45s}.food-card:hover img{transform:scale(1.045)}
+    .restaurant{font:inherit;text-align:left;color:inherit;width:100%;cursor:pointer;transition:transform .25s,box-shadow .25s}.restaurant:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .splash{position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center;padding:24px;opacity:1;visibility:visible;transition:opacity .5s ease,visibility .5s ease}.splash.done{opacity:0;visibility:hidden;pointer-events:none}.splash-logo{display:block;width:min(540px,76vw);max-height:58vh;object-fit:contain;animation:none;filter:none}.splash-loader{display:block;position:relative;width:min(280px,56vw);height:5px;margin-top:24px;border-radius:99px;background:rgba(255,140,30,.32);overflow:hidden;box-shadow:0 0 12px rgba(255,140,30,.22)}.splash-loader::before{content:"";display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff9d16,#ff5b16);box-shadow:0 0 12px rgba(255,120,20,.8);animation:splashLoad 2.4s linear forwards}@keyframes splashLoad{from{width:0}to{width:100%}}
+    @keyframes logoPop{from{transform:scale(.2) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}@keyframes orbitPulse{50%{box-shadow:0 0 38px #f4772133}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes loading{to{width:100%}}@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .modal-backdrop{position:fixed;inset:0;z-index:2000;background:#171313a8;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex;animation:fadeIn .2s}.modal{width:min(680px,100%);max-height:min(88vh,850px);overflow:auto;background:#fffaf3;border-radius:24px;padding:30px;position:relative;box-shadow:0 30px 100px #0005;animation:modalIn .25s}.modal-close{position:absolute;right:16px;top:12px;border:0;background:#f2e5d8;width:36px;height:36px;border-radius:50%;font-size:25px;cursor:pointer;z-index:1}.modal h2{margin:0 42px 8px 0;font-size:27px}.modal p{color:#71666b;line-height:1.6}.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.modal-field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.modal-field label{font-size:12px;font-weight:700;color:#65575b}.modal-field input,.modal-field select,.modal-field textarea{width:100%;padding:12px 13px;border:1px solid #e7d8ca;border-radius:11px;background:white;font:inherit}.modal-action{border:0;border-radius:12px;background:var(--brand);color:white;padding:12px 16px;font-weight:700;cursor:pointer}.modal-secondary{border:1px solid #e4d6c8;border-radius:12px;background:white;color:#33282b;padding:11px 14px;cursor:pointer;font-weight:700}.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.modal-restaurant-hero{width:100%;height:175px;object-fit:cover;border-radius:16px;margin:12px 0}.menu-row,.cart-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.menu-row img{width:65px;height:60px;object-fit:cover;border-radius:11px}.menu-row .grow,.cart-row .grow{flex:1}.menu-row h4,.cart-row h4{margin:0 0 4px}.menu-row p{margin:0;font-size:12px}.mini-add{border:0;background:#fff0e5;color:#c6540b;border-radius:10px;padding:8px 12px;font-weight:800;cursor:pointer}.favorite-btn{border:1px solid #f0c7b1;background:#fff7f1;color:#c6540b;border-radius:20px;padding:8px 12px;cursor:pointer}.profile-summary{display:flex;align-items:center;gap:15px;background:#fff1e6;padding:16px;border-radius:16px}.profile-summary img{width:64px;height:64px;border-radius:50%;object-fit:cover}.floating-cart{position:fixed;right:22px;bottom:22px;z-index:80;border:0;background:#211817;color:white;border-radius:999px;padding:14px 18px;box-shadow:var(--shadow);cursor:pointer}.floating-cart span{display:inline-grid;place-items:center;min-width:22px;height:22px;background:var(--brand);border-radius:50%;font-size:12px}.empty-state{text-align:center;padding:25px;background:#fff2e7;border-radius:16px;margin-top:15px}.tagline{display:inline-block;background:#fff0e5;color:#c65a13;border-radius:30px;padding:7px 11px;font-size:11px;font-weight:800;letter-spacing:.6px}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @media(max-width:640px){.modal{padding:24px 18px;border-radius:20px}.modal-grid{grid-template-columns:1fr}.profile-trigger span{display:none}.splash-name{font-size:18px}.floating-cart{right:14px;bottom:14px}.hero-text h1{font-size:36px}.hero{height:510px}.hero::after{width:100%;background:linear-gradient(90deg,rgba(255,250,243,.96),rgba(255,250,243,.82))}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+    .directory-page{min-height:75vh;padding:36px 0 70px;background:#fffaf3;animation:fadeIn .25s ease}.page-shell{max-width:1180px}.back-link{border:0;background:transparent;color:#b94d0b;font:inherit;font-weight:800;cursor:pointer;padding:8px 0;margin-bottom:14px}.page-heading{text-align:left!important;margin:18px 0 26px!important}.directory-tools{display:flex;gap:12px;margin:20px 0 24px;flex-wrap:wrap}.directory-tools input,.directory-tools select{padding:13px 15px;border:1px solid #ead9c9;border-radius:13px;background:white;font:inherit;min-width:220px;flex:1}.restaurant-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.directory-card{border:1px solid #f0e4d8;border-radius:20px;overflow:hidden;background:white;box-shadow:0 8px 25px #48230b0a;cursor:pointer;text-align:left;padding:0;transition:transform .2s,box-shadow .2s;color:inherit}.directory-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px #48230b18}.directory-card img{display:block;width:100%;height:190px;object-fit:cover;object-position:center;background:#f5e7da}.directory-card-body{padding:17px}.directory-card h3{margin:0 0 6px;font-size:20px}.directory-card p{margin:6px 0;color:#776a68;line-height:1.5}.directory-meta{display:flex;justify-content:space-between;gap:8px;margin-top:13px;font-size:12px;font-weight:800;color:#a94c13}.menu-page-hero{display:grid;grid-template-columns:260px 1fr;gap:25px;align-items:center;margin:12px 0 25px}.menu-page-hero img{width:100%;height:190px;object-fit:cover;object-position:center;border-radius:20px;background:#f5e7da}.menu-page-hero h2{font-size:34px;margin:8px 0}.menu-page-hero p{color:#776a68;line-height:1.6}.menu-category-title{font-size:20px;margin:26px 0 12px}.menu-page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.menu-page-item{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #f0e4d8;border-radius:16px;padding:12px;min-width:0}.menu-page-item img{flex:0 0 92px;width:92px;height:88px;object-fit:cover;object-position:center;border-radius:12px;background:#f5e7da}.menu-page-item .grow{flex:1;min-width:0}.menu-page-item h4{margin:0 0 5px}.menu-page-item p{font-size:12px;color:#776a68;margin:0 0 7px}.menu-page-item .price{font-weight:900}.menu-page-item .mini-add{white-space:nowrap}.all-dish-directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.all-dish-card{background:white;border:1px solid #f0e4d8;border-radius:16px;overflow:hidden}.all-dish-card img{display:block;width:100%;height:150px;object-fit:cover;object-position:center;background:#f5e7da}.all-dish-card>div{padding:12px}.all-dish-card h3{font-size:16px;margin:0 0 6px}.all-dish-card p{font-size:12px;color:#776a68;min-height:32px}.all-dish-card .dish-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.empty-directory{padding:30px;text-align:center;background:#fff;border-radius:16px;color:#776a68;grid-column:1/-1}
+    @media(max-width:850px){.restaurant-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.all-dish-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-page-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.restaurant-directory,.all-dish-directory{grid-template-columns:1fr}.menu-page-hero{grid-template-columns:1fr}.menu-page-hero img{height:180px}.directory-card img{height:180px}.directory-tools{flex-direction:column}.directory-tools input,.directory-tools select{width:100%;min-width:0}}
+
+
+    /* Fotopath modern visual system — layered over the original styles */
+    :root{--brand:#f47721;--brand-deep:#d95d12;--ink:#211d1b;--muted:#817873;--paper:#fffaf4;--line:#eee5dc;--surface:#fff;--soft:#fff0e3;--shadow:0 18px 55px rgba(44,25,12,.09)}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fffdf9;color:var(--ink);letter-spacing:-.01em}
+    .container{width:min(1160px,91%)}
+    header{background:rgba(24,21,19,.94);border-bottom:1px solid rgba(255,255,255,.09);padding:12px 0;box-shadow:0 8px 30px #00000012}
+    .navbar{min-height:48px;gap:22px}.logo{width:145px;border-radius:11px;padding:5px 9px;background:#fffaf3}
+    .navlinks{gap:clamp(13px,2.1vw,28px);align-items:center}.navlinks a{font-size:13px;font-weight:650;color:#f4eee9;transition:color .2s}.navlinks a:hover{color:#ffad70}
+    .profile-trigger{padding:4px 10px 4px 5px;border:1px solid #ffffff24;border-radius:999px;background:#ffffff0b}.profile-trigger .profile{width:36px;height:36px}
+    .hero{height:510px;margin-top:28px;border-radius:28px;background:#f5e6d7;box-shadow:0 24px 65px #3d24151a}
+    .hero img{filter:saturate(.92);object-position:center 48%}.hero::after{width:70%;background:linear-gradient(90deg,rgba(255,250,243,.98) 0%,rgba(255,250,243,.91) 45%,rgba(255,250,243,.12) 100%)}
+    .hero-text{top:50%;left:6%;transform:translateY(-50%);max-width:490px}.hero-text>p:first-child{font-size:11px;font-weight:850;letter-spacing:2.5px}.hero-text h1{font-size:clamp(42px,5.2vw,66px);line-height:1.03;letter-spacing:-3.5px;margin:14px 0}.hero-text p{font-size:15px;max-width:410px;line-height:1.8;color:#625852}
+    .search{max-width:465px;padding:6px;background:white;border:1px solid #eee3d8;border-radius:15px;box-shadow:0 12px 30px #59300e12;gap:5px}.search input{width:100%;padding:13px 14px;border:0;outline:0;background:transparent;font-size:13px}.search input:focus{box-shadow:none}.search button,.main-button{border-radius:11px;background:var(--brand);padding:13px 19px;white-space:nowrap;box-shadow:0 7px 16px #f4772128}.benefits{gap:18px;margin-top:19px;font-size:11px;font-weight:650;color:#635a54}.benefits span{color:#2d8952;font-weight:900}
+    section{padding:58px 0}.heading{margin-bottom:26px}.small-title{font-size:10px;letter-spacing:2.1px;color:var(--brand-deep)}.heading h2{font-size:clamp(27px,3vw,36px);letter-spacing:-1.2px;margin:9px 0}.heading p{font-size:14px;color:var(--muted)}
+    .categories{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.category{min-width:0;padding:19px 10px 17px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 16px #37201105}.category div{font-size:30px;margin-bottom:9px}.category h3{font-size:13px}.category p{font-size:10px;margin:5px 0 0;color:#928780}
+    #specials{background:linear-gradient(180deg,#fffaf4 0%,#fffdf9 100%)}.food-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.food-card{border:1px solid #eee6df;border-radius:20px;background:#fff;box-shadow:0 5px 18px #3a24120a}.food-card img{height:178px}.food-info{padding:16px}.food-info h3{font-size:15px;letter-spacing:-.35px;margin:9px 0 6px}.food-info p{font-size:11px;line-height:1.5;min-height:17px}.rating{font-size:10px;font-weight:750;color:#368353}.food-bottom{border-top:1px solid #f0e9e3;padding-top:12px;margin-top:12px}.food-bottom strong{font-size:15px}.food-bottom small{font-size:10px;color:#9b918a;font-weight:500}.food-bottom button{border-radius:11px;width:36px;height:36px;font-weight:800}
+    .restaurant-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.restaurant{border-radius:18px;padding:14px;border:1px solid var(--line);background:#fff}.restaurant-picture{width:70px;height:70px;border-radius:15px}.restaurant h3{font-size:14px}.restaurant p{font-size:11px;margin:0 0 6px}.restaurant small{font-size:10px;font-weight:750}
+    .experience-section{padding:28px 0 68px;background:#fffdf9}.experience-topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.experience-note{font-size:12px;color:#938780}.experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.experience-card{min-height:210px;padding:25px;border:1px solid var(--line);border-radius:22px;background:#fff;position:relative;overflow:hidden}.experience-card-dark{background:#28211d;color:#fff;border-color:#28211d}.experience-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#fff0e3;color:#d95d12;font-size:20px;margin-bottom:23px}.experience-card-dark .experience-icon{background:#ffffff18;color:#ffad70}.experience-card h3{font-size:19px;letter-spacing:-.6px;margin:0 0 9px}.experience-card p{font-size:12px;line-height:1.7;color:#877c75;max-width:270px}.experience-card-dark p{color:#d3c8c0}.experience-number{position:absolute;right:22px;bottom:19px;font-size:9px;letter-spacing:1.5px;font-weight:800;color:#b4a9a1}.experience-card-dark .experience-number{color:#c2a996}
+    .how-section{background:#f7eee5;padding:68px 0}.how-inner{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:center}.how-copy h2{font-size:clamp(34px,4vw,49px);line-height:1.06;letter-spacing:-2px;margin:13px 0}.how-copy p{max-width:360px;color:#786d66;font-size:13px;line-height:1.8;margin-bottom:22px}.how-steps{background:#fff;border:1px solid #eee2d7;border-radius:22px;padding:8px 22px;box-shadow:0 15px 40px #4b2d1710}.how-step{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #f0e9e2}.how-step:last-child{border-bottom:0}.how-step>b{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:13px;background:#fff0e3;color:#d95d12;font-size:13px}.how-step h3{font-size:14px;margin:0 0 4px}.how-step p{font-size:11px;color:#8b817a;margin:0}.how-step>span{margin-left:auto;font-size:20px;color:#e17a36}
+    .app-section{border-radius:24px;padding:42px;background:linear-gradient(120deg,#fff0df,#f8dfc8);border:1px solid #f2dfcd}.app-section h2{font-size:clamp(25px,3vw,34px);letter-spacing:-1.2px;margin:12px 0}.app-section p{max-width:520px;font-size:13px}.app-image{font-size:75px;filter:drop-shadow(0 10px 10px #5e34151c)}
+    footer{padding:48px 0 22px;background:#211d1b}footer .footer-links h4{font-size:12px}footer .footer-links a{font-size:11px;transition:color .2s}footer .footer-links a:hover{color:#ffad70}.footer-content p{font-size:11px}.copyright{font-size:10px}
+    .floating-cart{background:#211d1b;border:1px solid #ffffff18;padding:13px 18px;box-shadow:0 12px 35px #0003}.modal{border:1px solid #f0e3d7;box-shadow:0 30px 100px #160e0a55}.modal-action{background:var(--brand)}
+    .directory-page{background:#fffdf9}.directory-card,.all-dish-card,.menu-page-item{box-shadow:0 5px 18px #3a24120a}.directory-card h3{letter-spacing:-.4px}.directory-tools input,.directory-tools select{border-color:#e9dfd6}.back-link{color:#c65a13}
+    button,a,input,select{outline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f6a46d}img{max-width:100%}
+    @media(max-width:950px){.categories{grid-template-columns:repeat(4,minmax(0,1fr))}.food-list{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{height:470px}.hero-text{left:5%}}
+    @media(max-width:700px){header{padding:9px 0}.navbar{gap:10px}.navlinks{gap:8px}.hero{height:490px;margin-top:18px;border-radius:21px}.hero::after{width:100%;background:linear-gradient(90deg,rgba(255,250,243,.97),rgba(255,250,243,.88) 58%,rgba(255,250,243,.25))}.hero-text{top:50%;left:6%;right:6%;transform:translateY(-50%)}.hero-text h1{font-size:44px;letter-spacing:-2.5px}.hero-text p{font-size:13px}.search{max-width:100%}.search button{padding:12px 13px}.benefits{font-size:10px;gap:10px}.categories{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.category{padding:14px 5px}.category div{font-size:25px}.food-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.food-card img{height:145px}.food-info{padding:12px}.food-info h3{font-size:13px}.restaurant-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.restaurant{padding:10px;gap:9px}.restaurant-picture{width:52px;height:52px}.restaurant h3{font-size:12px}.restaurant p{font-size:10px}.experience-grid{grid-template-columns:1fr}.experience-card{min-height:170px}.experience-card p{max-width:unset}.how-inner{grid-template-columns:1fr;gap:25px}.how-section{padding:48px 0}.app-section{padding:25px}.app-image{font-size:52px}.footer-links{gap:28px}}
+    @media(max-width:420px){.container{width:92%}.logo{width:108px}.profile-trigger .profile{width:32px;height:32px}.hero{height:465px}.hero-text h1{font-size:38px}.hero-text p{max-width:290px}.benefits{display:grid;grid-template-columns:1fr 1fr}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.food-card img{height:125px}.food-bottom strong{font-size:13px}.restaurant-list{grid-template-columns:1fr}.experience-topline{align-items:flex-start;gap:10px;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){.food-card:hover,.category:hover,.restaurant:hover{transform:none}}
+
+  
+/* ===== Syllabus-aligned multi-role platform extension ===== */
+.requirements-strip{padding:30px 0 50px;background:linear-gradient(180deg,#fffaf3,#fff3e5)}
+.requirements-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.req-card{border:1px solid #eaded4;background:#fff;border-radius:18px;padding:18px;text-align:left;cursor:pointer;transition:.2s;box-shadow:0 6px 22px #48230b08}
+.req-card:hover{transform:translateY(-4px);box-shadow:0 14px 35px #48230b14;border-color:#f47721}
+.req-card .req-icon{font-size:25px;margin-bottom:10px}.req-card h3{margin:0 0 7px;font-size:15px}.req-card p{margin:0;color:#776a68;font-size:12px;line-height:1.5}.req-card .req-open{display:inline-block;margin-top:12px;color:#c65a13;font-size:11px;font-weight:800}
+.platform-page{min-height:75vh;padding:34px 0 70px;background:#fffaf3;animation:fadeIn .25s ease}.platform-shell{max-width:1180px}.platform-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:25px}.platform-head h2{margin:5px 0 8px;font-size:34px;letter-spacing:-1px}.platform-head p{margin:0;color:#776a68;line-height:1.6;max-width:720px}.platform-actions{display:flex;gap:10px;flex-wrap:wrap}.platform-btn{border:0;border-radius:12px;background:#f47721;color:#fff;padding:11px 15px;font-weight:800;cursor:pointer}.platform-btn.secondary{background:#fff;color:#3b2c2c;border:1px solid #e6d8cd}.platform-btn.danger{background:#a52e2e}.platform-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}.stat-card{background:#fff;border:1px solid #eee2d8;border-radius:17px;padding:18px;box-shadow:0 6px 20px #48230b08}.stat-card small{color:#887b78;font-weight:700}.stat-card strong{display:block;font-size:28px;margin-top:8px}.stat-card span{display:block;color:#2c8151;font-size:11px;margin-top:5px}.panel-card{background:#fff;border:1px solid #eee2d8;border-radius:20px;padding:20px;margin-top:18px;box-shadow:0 7px 24px #48230b08}.panel-card h3{margin:0 0 14px}.panel-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}.data-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #f0e6de}.data-row:last-child{border-bottom:0}.data-row .muted{color:#7b6e6c;font-size:12px}.status-pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 9px;background:#fff1e5;color:#b95110;font-size:11px;font-weight:800;white-space:nowrap}.status-pill.green{background:#e9f7ed;color:#247647}.status-pill.red{background:#fcebea;color:#a63832}.status-pill.blue{background:#eaf3ff;color:#2c64a5}.timeline{display:grid;gap:0;margin-top:15px}.timeline-step{display:grid;grid-template-columns:35px 1fr;gap:12px;position:relative;padding-bottom:20px}.timeline-step:not(:last-child)::after{content:"";position:absolute;left:16px;top:34px;width:2px;height:calc(100% - 22px);background:#eadfd8}.timeline-dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eee5de;color:#806d66;font-weight:900;z-index:1}.timeline-step.active .timeline-dot,.timeline-step.done .timeline-dot{background:#f47721;color:#fff}.timeline-step.done:not(:last-child)::after{background:#f47721}.timeline-step h4{margin:2px 0 4px}.timeline-step p{margin:0;color:#776a68;font-size:12px}.dish-detail-grid{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}.dish-detail-image{width:100%;height:340px;object-fit:cover;border-radius:22px;background:#f3e4d7}.detail-price{font-size:28px;font-weight:900;margin:14px 0}.detail-meta{display:flex;gap:8px;flex-wrap:wrap}.detail-chip{padding:7px 10px;background:#fff0e5;color:#a95015;border-radius:999px;font-size:11px;font-weight:800}.qty-control{display:flex;align-items:center;gap:12px;margin:18px 0}.qty-control button{width:36px;height:36px;border:1px solid #e7d9ce;border-radius:10px;background:#fff;cursor:pointer;font-weight:900}.qty-control strong{min-width:24px;text-align:center}.checkout-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.checkout-summary{position:sticky;top:105px;height:max-content}.checkout-total{font-size:27px;font-weight:900}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.form-field.full{grid-column:1/-1}.form-field label{font-size:12px;font-weight:800;color:#5f5353}.form-field input,.form-field select,.form-field textarea{border:1px solid #e6d9d0;border-radius:11px;padding:12px;background:#fff;font:inherit}.dashboard-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.dashboard-nav button{border:1px solid #e4d7ce;background:#fff;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer}.dashboard-nav button:hover{border-color:#f47721;color:#bd5010}.admin-table{width:100%;border-collapse:collapse;font-size:12px}.admin-table th,.admin-table td{text-align:left;padding:12px 10px;border-bottom:1px solid #eee4dc}.admin-table th{color:#6c5d5c;font-size:11px;text-transform:uppercase;letter-spacing:.5px}.toggle{display:inline-flex;align-items:center;gap:7px;font-size:12px}.toggle input{accent-color:#f47721}.order-card{border:1px solid #eee2d8;background:#fff;border-radius:15px;padding:15px;margin-bottom:12px}.order-card-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.order-card h4{margin:0}.order-items{color:#766a68;font-size:12px;line-height:1.6;margin:8px 0}.role-links{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:15px}.role-links button{border:1px solid #eadfd7;background:#fff;border-radius:12px;padding:12px 10px;text-align:left;cursor:pointer}.role-links b{display:block;font-size:12px}.role-links span{display:block;color:#887a77;font-size:10px;margin-top:4px}
+@media(max-width:900px){.requirements-grid{grid-template-columns:repeat(2,1fr)}.platform-grid{grid-template-columns:repeat(2,1fr)}.dish-detail-grid,.checkout-layout,.panel-grid{grid-template-columns:1fr}.checkout-summary{position:static}.role-links{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.requirements-grid,.platform-grid{grid-template-columns:1fr}.platform-head{display:block}.platform-head h2{font-size:28px}.form-grid{grid-template-columns:1fr}.role-links{grid-template-columns:1fr 1fr}.dish-detail-image{height:260px}}
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container navbar">
+      <a href="#"><img src="logo.png" class="logo" alt="Fotopath Logo"></a>
+
+      <button class="menu" onclick="showMenu()">☰</button>
+
+      <div class="navlinks" id="navlinks">
+        <a href="#home" onclick="showPage('home');return false;">Home</a>
+        <a href="#restaurants" onclick="showPage('restaurants');return false;">Restaurants</a>
+        <a href="#specials" onclick="showPage('dishes');return false;">Special Dishes</a>
+        <a href="#about" onclick="showPage('about');return false;">About</a>
+        <a href="#orders" onclick="showPage('cart');return false;">My Orders (<span id="orderCount">0</span>)</a>
+      </div>
+
+      <button class="profile-trigger" onclick="openModal('profileModal')" aria-label="Open profile"><img src="PFP.png" class="profile" alt="Profile"><span id="profileNavName">Food Lover</span></button>
+    </div>
+  </header>
+
+  <main id="homePage">
+    <div class="container">
+      <div class="hero">
+        <img src="food-banner.jpeg" alt="Fotopath food delivery">
+
+        <div class="hero-text">
+          <p class="orange">GOOD FOOD, GOOD MOOD</p>
+
+          <h1>Your cravings,<br><span class="orange">delivered.</span></h1>
+
+          <p>From comforting classics to your next new favourite, find delicious food from places you'll love.</p>
+
+          <form class="search" onsubmit="searchFood(); return false;">
+            <input type="text" id="searchInput" placeholder="Try biryani, burgers, coffee..." aria-label="Search dishes" oninput="filterFood(this.value)">
+            <button type="submit">Find Food</button>
+          </form>
+
+          <div class="benefits">
+            <div><span>✓</span> Quick delivery</div>
+            <div><span>✓</span> Freshly prepared</div>
+            <div><span>✓</span> Made with care</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="container">
+        <div class="heading">
+          <div class="small-title">WHAT SOUNDS GOOD?</div>
+          <h2>Explore by Category</h2>
+          <p>A little something for every kind of craving.</p>
+        </div>
+
+        <div class="categories">
+          <a href="#specials" class="category" onclick="filterFood('pizza')">
+            <div>🍕</div>
+            <h3>Pizza</h3>
+            <p>Cheesy & fresh</p>
+          </a>
+
+          <a href="#specials" class="category" onclick="filterFood('burger')">
+            <div>🍔</div>
+            <h3>Burgers</h3>
+            <p>Big bites</p>
+          </a>
+
+          <a href="#specials" class="category" onclick="filterFood('biryani')">
+            <div>🍛</div>
+            <h3>Biryani</h3>
+            <p>Full of flavour</p>
+          </a>
+
+          <a href="#specials" class="category" onclick="filterFood('chinese')">
+            <div>🥡</div>
+            <h3>Chinese</h3>
+            <p>Wok favourites</p>
+          </a>
+
+          <a href="#specials" class="category" onclick="filterFood('dessert')">
+            <div>🍰</div>
+            <h3>Desserts</h3>
+            <p>Sweet endings</p>
+          </a>
+
+          <a href="#specials" class="category" onclick="filterFood('drink')">
+            <div>🧋</div>
+            <h3>Drinks</h3>
+            <p>Sip & chill</p>
+          </a>
+
+          <a href="#specials" class="category" onclick="filterFood('pasta')">
+            <div>🍝</div>
+            <h3>Pasta</h3>
+            <p>Italian favourites</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="specials">
+      <div class="container">
+        <div class="heading">
+          <div class="small-title">HANDPICKED FOR YOU</div>
+          <h2>Popular Right Now</h2>
+          <p>Comfort food classics and crowd favourites.</p>
+        </div>
+
+        <div class="food-list">
+
+          <div class="food-card" data-name="classic margherita pizza">
+            <img src="margherita-pizza.jpg" alt="Margherita Pizza">
+
+            <div class="food-info">
+              <div class="rating">★ 4.8 · Bestseller</div>
+              <h3>Classic Margherita</h3>
+              <p>Pizza · Fresh basil · Mozzarella</p>
+
+              <div class="food-bottom">
+                <strong>₹249 <small>/ serving</small></strong>
+                <button onclick="addFood('Classic Margherita')">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" data-name="house special chicken biryani biryani">
+            <img src="house-special-biryani.jpg" alt="House Special Biryani">
+
+            <div class="food-info">
+              <div class="rating">★ 4.9 · Chef's Pick</div>
+              <h3>House Special Biryani</h3>
+              <p>Biryani · Fragrant rice · Spiced chicken</p>
+
+              <div class="food-bottom">
+                <strong>₹299 <small>/ serving</small></strong>
+                <button onclick="addFood('House Special Biryani')">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" data-name="crispy chicken burger burgers">
+            <img src="crispy-chicken-burger.jpg" alt="Chicken Burger">
+
+            <div class="food-info">
+              <div class="rating">★ 4.7 · Fan Favourite</div>
+              <h3>Crispy Chicken Burger</h3>
+              <p>Burgers · Crunchy · House sauce</p>
+
+              <div class="food-bottom">
+                <strong>₹199 <small>/ serving</small></strong>
+                <button onclick="addFood('Crispy Chicken Burger')">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" data-name="chicken dum biryani biryani">
+            <img src="chicken-dum-biryani.jpg" alt="Chicken Dum Biryani">
+
+            <div class="food-info">
+              <div class="rating">★ 4.9 · Popular</div>
+              <h3>Chicken Dum Biryani</h3>
+              <p>Biryani · Slow cooked · Traditional spices</p>
+
+              <div class="food-bottom">
+                <strong>₹279 <small>/ serving</small></strong>
+                <button onclick="addFood('Chicken Dum Biryani')">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" style="display:none" data-name="malabar chicken biryani biryani">
+            <img src="malabar-chicken-biryani.jpg" alt="Malabar Chicken Biryani">
+
+            <div class="food-info">
+              <div class="rating">★ 4.8 · Local Favourite</div>
+              <h3>Malabar Chicken Biryani</h3>
+              <p>Biryani · Kerala style · Aromatic rice</p>
+
+              <div class="food-bottom">
+                <strong>₹289 <small>/ serving</small></strong>
+                <button onclick="addFood('Malabar Chicken Biryani')">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" style="display:none" data-name="vegetable biryani veg biryani biryani">
+            <img src="vegetable-biryani.jpg" alt="Vegetable Biryani">
+
+            <div class="food-info">
+              <div class="rating">★ 4.6 · Veg Favourite</div>
+              <h3>Vegetable Biryani</h3>
+              <p>Biryani · Fresh vegetables · Mild spices</p>
+
+              <div class="food-bottom">
+                <strong>₹199 <small>/ serving</small></strong>
+                <button onclick="addFood('Vegetable Biryani')">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" style="display:none" data-name="paneer biryani biryani">
+            <img src="paneer-biryani.jpg" alt="Paneer Biryani">
+
+            <div class="food-info">
+              <div class="rating">★ 4.7 · Veg Special</div>
+              <h3>Paneer Biryani</h3>
+              <p>Biryani · Paneer · Rich Indian spices</p>
+
+              <div class="food-bottom">
+                <strong>₹229 <small>/ serving</small></strong>
+                <button onclick="addFood('Paneer Biryani')">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" style="display:none" data-name="chicken fried rice chinese">
+            <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=85" alt="Chicken Fried Rice">
+
+            <div class="food-info">
+              <div class="rating">★ 4.6 · Wok Favourite</div>
+              <h3>Chicken Fried Rice</h3>
+              <p>Chinese · Chicken · Fresh vegetables</p>
+
+              <div class="food-bottom">
+                <strong>₹189 <small>/ serving</small></strong>
+                <button onclick="addFood('Chicken Fried Rice')">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" style="display:none" data-name="chocolate cake dessert">
+            <img src="chocolate-cake.jpg" alt="Chocolate Cake">
+
+            <div class="food-info">
+              <div class="rating">★ 4.8 · Sweet Favourite</div>
+              <h3>Chocolate Cake</h3>
+              <p>Dessert · Chocolate · Soft and rich</p>
+
+              <div class="food-bottom">
+                <strong>₹149 <small>/ serving</small></strong>
+                <button onclick="addFood('Chocolate Cake')">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" style="display:none" data-name="cold coffee drink">
+            <img src="cold-coffee.jpg" alt="Cold Coffee">
+
+            <div class="food-info">
+              <div class="rating">★ 4.7 · Refreshing</div>
+              <h3>Cold Coffee</h3>
+              <p>Drinks · Chilled coffee · Creamy</p>
+
+              <div class="food-bottom">
+                <strong>₹119 <small>/ serving</small></strong>
+                <button onclick="addFood('Cold Coffee')">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" style="display:none" data-name="creamy white sauce pasta pasta">
+            <img src="white-sauce-pasta.jpg" alt="White Sauce Pasta">
+
+            <div class="food-info">
+              <div class="rating">★ 4.7 · Italian Favourite</div>
+              <h3>White Sauce Pasta</h3>
+              <p>Pasta · Creamy sauce · Herbs</p>
+
+              <div class="food-bottom">
+                <strong>₹219 <small>/ serving</small></strong>
+                <button onclick="addFood('White Sauce Pasta')">+</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <p id="noResults" style="display:none; color:#77727a;">
+          No matching dishes found. Try another search.
+        </p>
+
+        <p style="margin-top:20px;">
+          <button class="main-button" onclick="showAllFood()">Show All Foods</button>
+        </p>
+      </div>
+    </section>
+
+    <section id="restaurants">
+      <div class="container">
+        <div class="heading">
+          <div class="small-title">GOOD PLACES, GREAT PLATES</div>
+          <h2>Restaurants to Love</h2>
+          <p>Discover a few local-style favourites.</p>
+        </div>
+
+        <div class="restaurant-list">
+          <button type="button" class="restaurant" onclick="openRestaurant(0)">
+            <img src="restaurant1.jpg" class="restaurant-picture" alt="Olive & Oven restaurant" loading="lazy">
+            <div>
+              <h3>Olive & Oven</h3>
+              <p>Italian · Pizza · Pasta</p>
+              <small>★ 4.8 · 25–35 min</small>
+            </div>
+          </button>
+
+          <button type="button" class="restaurant" onclick="openRestaurant(1)">
+            <img src="restaurant2.jpg" class="restaurant-picture" alt="Spice Route restaurant" loading="lazy">
+            <div>
+              <h3>Spice Route</h3>
+              <p>Indian · Biryani · Curry</p>
+              <small>★ 4.9 · 20–30 min</small>
+            </div>
+          </button>
+
+          <button type="button" class="restaurant" onclick="openRestaurant(2)">
+            <img src="restaurant3.jpg" class="restaurant-picture" alt="The Burger Bench restaurant" loading="lazy">
+            <div>
+              <h3>The Burger Bench</h3>
+              <p>Burgers · Fast Food</p>
+              <small>★ 4.7 · 20–30 min</small>
+            </div>
+          </button>
+
+          <button type="button" class="restaurant" onclick="openRestaurant(3)">
+            <img src="wok-roll-logo.svg" class="restaurant-picture" alt="Wok &amp; Roll logo">
+            <div><h3>Wok &amp; Roll</h3><p>Asian · Chinese · Noodles</p><small>★ 4.6 · 25–35 min</small></div>
+          </button>
+
+          <button type="button" class="restaurant" onclick="openRestaurant(4)">
+            <img src="malabar-cafe-logo.svg" class="restaurant-picture" alt="Malabar Cafe logo">
+            <div><h3>Malabar Cafe</h3><p>Kerala · South Indian · Meals</p><small>★ 4.8 · 20–30 min</small></div>
+          </button>
+
+          <button type="button" class="restaurant" onclick="openRestaurant(5)">
+            <img src="bean-batter-logo.svg" class="restaurant-picture" alt="Bean &amp; Batter logo">
+            <div><h3>Bean &amp; Batter</h3><p>Cafe · Coffee · Desserts</p><small>★ 4.5 · 15–25 min</small></div>
+          </button>
+        </div>
+
+        <p style="font-size:11px; color:#888;">
+          Restaurant listings and pricing for this platform.
+        </p>
+      </div>
+    </section>
+
+
+    <section class="experience-section" aria-label="The Fotopath experience">
+      <div class="container">
+        <div class="experience-topline"><span class="small-title">A BETTER WAY TO FIND YOUR NEXT BITE</span><span class="experience-note">Made for every kind of craving</span></div>
+        <div class="experience-grid">
+          <article class="experience-card experience-card-dark"><span class="experience-icon">✦</span><h3>Good food, less fuss.</h3><p>Explore menus and discover dishes without jumping between pages.</p><span class="experience-number">01 / DISCOVER</span></article>
+          <article class="experience-card"><span class="experience-icon">♡</span><h3>Your kind of comfort.</h3><p>Save favourites, revisit the dishes you love and make your shortlist yours.</p><span class="experience-number">02 / SAVE</span></article>
+          <article class="experience-card"><span class="experience-icon">＋</span><h3>Build your order.</h3><p>Add dishes to your bag, adjust quantities and preview your total.</p><span class="experience-number">03 / ENJOY</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" aria-label="How Fotopath works">
+      <div class="container how-inner">
+        <div class="how-copy"><div class="small-title">THREE LITTLE STEPS</div><h2>From craving<br>to <span class="orange">sorted.</span></h2><p>Finding something delicious should feel easy. Start with a craving and let Fotopath take you through the menu.</p><a href="#specials" class="main-button" onclick="showPage('home')">Find your next bite <span aria-hidden="true">↗</span></a></div>
+        <div class="how-steps">
+          <div class="how-step"><b>1</b><div><h3>Explore</h3><p>Browse categories, dishes and restaurants.</p></div><span>⌕</span></div>
+          <div class="how-step"><b>2</b><div><h3>Choose</h3><p>Open a menu and add what looks good.</p></div><span>♡</span></div>
+          <div class="how-step"><b>3</b><div><h3>Review</h3><p>Check your bag and preview your order total.</p></div><span>✓</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="requirements-strip" aria-label="Platform requirements">
+      <div class="container">
+        <div class="heading">
+          <div class="small-title">PLATFORM CHARACTERISTICS</div>
+          <h2>Customer & Operations Hub</h2>
+          <p>All requested customer, kitchen, restaurant, delivery and platform-admin screens are available.</p>
+        </div>
+        <div class="requirements-grid">
+          <button class="req-card" onclick="showPage('cart')"><div class="req-icon">🛒</div><h3>Cart & Checkout</h3><p>Items, quantities, coupon, delivery fee, address and simulated payment.</p><span class="req-open">Open →</span></button>
+          <button class="req-card" onclick="showPage('tracking')"><div class="req-icon">📍</div><h3>Order Tracking</h3><p>Placed → Confirmed → Preparing → Ready → Out for Delivery → Delivered.</p><span class="req-open">Open →</span></button>
+          <button class="req-card" onclick="showPage('history')"><div class="req-icon">🧾</div><h3>Order History</h3><p>Past orders, totals, reorder and cancellation where allowed.</p><span class="req-open">Open →</span></button>
+          <button class="req-card" onclick="showPage('kitchen')"><div class="req-icon">👨‍🍳</div><h3>Kitchen Dashboard</h3><p>Incoming orders, preparation queue and preparing/ready actions.</p><span class="req-open">Open →</span></button>
+          <button class="req-card" onclick="showPage('restaurant-admin')"><div class="req-icon">🏪</div><h3>Restaurant Admin</h3><p>Manage menu, categories, prices, availability, offers, orders and sales.</p><span class="req-open">Open →</span></button>
+          <button class="req-card" onclick="showPage('delivery')"><div class="req-icon">🛵</div><h3>Delivery Dashboard</h3><p>Assigned orders, pickup, out-for-delivery and completed delivery actions.</p><span class="req-open">Open →</span></button>
+          <button class="req-card" onclick="showPage('platform-admin')"><div class="req-icon">🛡️</div><h3>Platform Admin</h3><p>Admin view for restaurants, users, staff, categories and reports.</p><span class="req-open">Open →</span></button>
+          <button class="req-card" onclick="showPage('dishes')"><div class="req-icon">🍽️</div><h3>Dish Details</h3><p>Open any dish for image, price, description, add-ons, quantity and availability.</p><span class="req-open">Open →</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="app-section">
+          <div>
+            <div class="small-title">YOUR NEXT FAVOURITE IS WAITING</div>
+            <h2>Make Room for Something Delicious.</h2>
+            <p>Browse the menu, discover new spots and find the food that makes your day a little better. That's the Fotopath way.</p>
+            <a href="#specials" class="main-button">Explore the Menu ↗</a>
+          </div>
+
+          <div class="app-image">🥗 🍜</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+
+  <!-- Static glowing Fotopath logo intro; no flashing or spinning animation -->
+  <div id="splash" class="splash" aria-label="Fotopath loading">
+    <div class="splash-content" style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%">
+      <img class="splash-logo" src="splash-logo.png" alt="Fotopath — Good Food. Faster.">
+      <div class="splash-loader" role="progressbar" aria-label="Loading website" aria-valuemin="0" aria-valuemax="100"></div>
+    </div>
+  </div>
+  <main id="restaurantsPage" class="directory-page" style="display:none">
+   <div class="container page-shell">
+    <button class="back-link" onclick="showPage('home')">← Back to home</button>
+    <div class="heading page-heading"><div class="small-title">YOUR NEXT GREAT MEAL</div><h2>Explore all restaurants</h2><p>Choose a restaurant to open its full menu, from starters to drinks and desserts.</p></div>
+    <div class="directory-tools"><input id="restaurantSearch" type="search" placeholder="Search restaurants or cuisine…" oninput="renderRestaurantDirectory()"><select id="restaurantCuisine" onchange="renderRestaurantDirectory()"><option value="all">All cuisines</option><option value="indian">Indian</option><option value="italian">Italian</option><option value="burger">Burgers & fast food</option><option value="asian">Asian</option><option value="cafe">Cafe & desserts</option></select></div>
+    <div id="restaurantDirectory" class="restaurant-directory"></div>
+   </div>
+  </main>
+  <main id="restaurantMenuPage" class="directory-page" style="display:none"><div class="container page-shell"><button class="back-link" onclick="showPage('restaurants')">← All restaurants</button><div id="restaurantMenuContent"></div></div></main>
+  <main id="dishesPage" class="directory-page" style="display:none"><div class="container page-shell"><button class="back-link" onclick="showPage('home')">← Back to home</button><div class="heading page-heading"><div class="small-title">THE GOOD STUFF</div><h2>Special dishes</h2><p>Explore the full menu across all our restaurants.</p></div><div id="allDishDirectory" class="all-dish-directory"></div></div></main>
+
+  <!-- ===== Requirement pages ===== -->
+  <main id="dishDetailPage" class="platform-page" style="display:none">
+   <div class="container platform-shell"><button class="back-link" onclick="showPage('dishes')">← All dishes</button><div id="dishDetailContent"></div></div>
+  </main>
+  <main id="cartPage" class="platform-page" style="display:none">
+   <div class="container platform-shell"><button class="back-link" onclick="showPage('home')">← Continue browsing</button><div class="platform-head"><div><span class="tagline">YOUR BAG</span><h2>Cart</h2><p>Review items, adjust quantities, use a coupon and continue to checkout.</p></div></div><div id="cartPageContent"></div></div>
+  </main>
+  <main id="checkoutPage" class="platform-page" style="display:none">
+   <div class="container platform-shell"><button class="back-link" onclick="showPage('cart')">← Back to cart</button><div class="platform-head"><div><span class="tagline">SECURE CHECKOUT</span><h2>Checkout</h2><p>Enter delivery details, choose a delivery option and complete the checkout process.</p></div></div><div id="checkoutPageContent"></div></div>
+  </main>
+  <main id="trackingPage" class="platform-page" style="display:none">
+   <div class="container platform-shell"><button class="back-link" onclick="showPage('home')">← Home</button><div class="platform-head"><div><span class="tagline">LIVE ORDER STATUS</span><h2>Order Tracking</h2><p>Follow the order through every requested delivery stage.</p></div></div><div id="trackingContent"></div></div>
+  </main>
+  <main id="historyPage" class="platform-page" style="display:none">
+   <div class="container platform-shell"><button class="back-link" onclick="showPage('home')">← Home</button><div class="platform-head"><div><span class="tagline">YOUR ORDERS</span><h2>Order History</h2><p>Past orders, totals, reorder options and cancellation where allowed.</p></div></div><div id="historyContent"></div></div>
+  </main>
+  <main id="kitchenPage" class="platform-page" style="display:none">
+   <div class="container platform-shell"><button class="back-link" onclick="showPage('home')">← Home</button><div class="platform-head"><div><span class="tagline">STAFF VIEW</span><h2>Kitchen Dashboard</h2><p>Incoming orders and preparation queue for the restaurant kitchen.</p></div></div><div id="kitchenContent"></div></div>
+  </main>
+  <main id="restaurantAdminPage" class="platform-page" style="display:none">
+   <div class="container platform-shell"><button class="back-link" onclick="showPage('home')">← Home</button><div class="platform-head"><div><span class="tagline">RESTAURANT OWNER</span><h2>Restaurant Admin Dashboard</h2><p>Manage menu categories, prices, availability, offers, orders and sales.</p></div></div><div id="restaurantAdminContent"></div></div>
+  </main>
+  <main id="deliveryPage" class="platform-page" style="display:none">
+   <div class="container platform-shell"><button class="back-link" onclick="showPage('home')">← Home</button><div class="platform-head"><div><span class="tagline">DELIVERY TEAM</span><h2>Delivery Dashboard</h2><p>Assigned orders, pickup, out-for-delivery and completed delivery actions.</p></div></div><div id="deliveryContent"></div></div>
+  </main>
+  <main id="platformAdminPage" class="platform-page" style="display:none">
+   <div class="container platform-shell"><button class="back-link" onclick="showPage('home')">← Home</button><div class="platform-head"><div><span class="tagline">SYSTEM ADMIN</span><h2>Platform Admin</h2><p>Manage restaurants, users, staff, categories and high-level platform reports.</p></div></div><div id="platformAdminContent"></div></div>
+  </main>
+
+  <main id="aboutPage" class="directory-page" style="display:none"><div class="container page-shell"><button class="back-link" onclick="showPage('home')">← Back to home</button><div class="heading page-heading"><div class="small-title">GOOD FOOD, GOOD MOOD</div><h2>About Fotopath</h2><p>Discover comfort food, explore restaurant menus, and build your order in one simple place. Fotopath provides a complete ordering interface with checkout and order-management workflows.</p></div></div></main>
+  <section id="page-contact" class="page" style="display:none;">
+    <div class="container">
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you! Please feel free to reach out to us with any questions or feedback.</p>
+
+        <form id="contactForm">
+            <label for="contactName">Your Name</label>
+            <input type="text" id="contactName" placeholder="Enter your name" required>
+
+            <label for="contactEmail">Email Address</label>
+            <input type="email" id="contactEmail" placeholder="Enter your email" required>
+
+            <label for="contactSubject">Subject</label>
+            <input type="text" id="contactSubject" placeholder="Enter subject" required>
+
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" placeholder="Write your message" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        <p id="contactSuccess" style="display:none;">Thank you! Your message has been submitted.</p>
+    </div>
+</section>
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <img src="logo.png" class="footer-logo" alt="Fotopath Logo">
+          <p>Good food, made easy. Find the flavours you love and let your next meal come to you.</p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h4>Explore</h4>
+            <a href="#restaurants" onclick="showPage('restaurants');return false;">Restaurants</a>
+                <a href="#specials" onclick="showPage('dishes');return false;">Special Dishes</a>
+          </div>
+
+          <div>
+            <h4>Fotopath</h4>
+            <a href="#about" onclick="showPage('about');return false;">About Us</a>
+            <a href="#contact" onclick="showPage('contact');return false;">Contact</a>
+            <a href="#about" onclick="showPage('about');return false;">Help & Support</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 Fotopath. Made for food lovers.<br><br>
+        Good Food. Faster. ♡
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="backdropClose(event)">
+   <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+    <div id="modalContent"></div>
+   </section>
+  </div>
+  <button class="floating-cart" onclick="openModal('cartModal');renderCart()" aria-label="Open cart">🛍️ <span id="floatingCount">0</span></button>
+
+  <div id="message" role="status" aria-live="polite"></div>
+
+  <script>
+   const dishes=[
+    {name:'Classic Margherita',price:249,img:'margherita-pizza.jpg',desc:'Fresh basil, mozzarella and a golden crust',cat:'pizza',restaurant:'Olive & Oven'},
+    {name:'Truffle Mushroom Pizza',price:329,img:'margherita-pizza.jpg',desc:'Roasted mushrooms, herbs and creamy cheese',cat:'pizza',restaurant:'Olive & Oven'},
+    {name:'Four Cheese Pizza',price:349,img:'margherita-pizza.jpg',desc:'A golden crust loaded with four cheeses',cat:'pizza',restaurant:'Olive & Oven'},
+    {name:'White Sauce Pasta',price:219,img:'white-sauce-pasta.jpg',desc:'Creamy sauce, herbs and pasta',cat:'pasta',restaurant:'Olive & Oven'},
+    {name:'Pesto Penne Pasta',price:239,img:'white-sauce-pasta.jpg',desc:'Basil pesto, parmesan and penne',cat:'pasta',restaurant:'Olive & Oven'},
+    {name:'Garlic Bread',price:99,img:'https://images.unsplash.com/photo-1619531040576-f9416740661b?auto=format&fit=crop&w=800&q=85',desc:'Toasted bread with garlic butter',cat:'starter',restaurant:'Olive & Oven'},
+    {name:'Chocolate Cake',price:149,img:'chocolate-cake.jpg',desc:'Soft, rich chocolate dessert',cat:'dessert',restaurant:'Olive & Oven'},
+    {name:'House Special Biryani',price:299,img:'house-special-biryani.jpg',desc:'Fragrant rice and house-spiced chicken',cat:'biryani',restaurant:'Spice Route'},
+    {name:'Chicken Dum Biryani',price:279,img:'chicken-dum-biryani.jpg',desc:'Slow-cooked with traditional spices',cat:'biryani',restaurant:'Spice Route'},
+    {name:'Malabar Chicken Biryani',price:289,img:'malabar-chicken-biryani.jpg',desc:'Kerala-style biryani with aromatic rice',cat:'biryani',restaurant:'Spice Route'},
+    {name:'Vegetable Biryani',price:199,img:'vegetable-biryani.jpg',desc:'Seasonal vegetables and mild spices',cat:'biryani',restaurant:'Spice Route'},
+    {name:'Paneer Biryani',price:229,img:'paneer-biryani.jpg',desc:'Soft paneer with rich Indian spices',cat:'biryani',restaurant:'Spice Route'},
+    {name:'Chicken Fried Rice',price:189,img:'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=85',desc:'Wok-tossed rice, chicken and vegetables',cat:'chinese',restaurant:'Spice Route'},
+    {name:'Butter Chicken',price:259,img:'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=85',desc:'Creamy tomato curry with warm spices',cat:'curry',restaurant:'Spice Route'},
+    {name:'Paneer Butter Masala',price:229,img:'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=85',desc:'Paneer simmered in a rich tomato gravy',cat:'curry',restaurant:'Spice Route'},
+    {name:'Butter Naan',price:49,img:'butter-naan.jpg',desc:'Soft naan brushed with butter',cat:'sides',restaurant:'Spice Route'},
+    {name:'Crispy Chicken Burger',price:199,img:'crispy-chicken-burger.jpg',desc:'Crunchy chicken with signature house sauce',cat:'burger',restaurant:'The Burger Bench'},
+    {name:'Double Smash Burger',price:279,img:'double-smash-burger.jpg',desc:'Double patties, melted cheese and pickles',cat:'burger',restaurant:'The Burger Bench'},
+    {name:'Loaded Fries',price:149,img:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=85',desc:'Crispy fries with a cheesy topping',cat:'sides',restaurant:'The Burger Bench'},
+    {name:'Cold Coffee',price:119,img:'cold-coffee.jpg',desc:'Creamy, chilled coffee',cat:'drink',restaurant:'The Burger Bench'},
+    {name:'Chocolate Milkshake',price:149,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=85',desc:'Thick chocolate shake topped with cream',cat:'drink',restaurant:'The Burger Bench'},
+    {name:'Veg Hakka Noodles',price:179,img:'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=800&q=85',desc:'Wok-tossed noodles and crunchy vegetables',cat:'chinese',restaurant:'Wok & Roll'},
+    {name:'Chilli Garlic Chicken',price:229,img:'https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=85',desc:'Spicy garlic chicken with peppers',cat:'chinese',restaurant:'Wok & Roll'},
+    {name:'Chicken Momos',price:169,img:'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=85',desc:'Steamed dumplings with dipping sauce',cat:'starter',restaurant:'Wok & Roll'},
+    {name:'Classic Masala Dosa',price:109,img:'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=800&q=85',desc:'Crisp dosa with potato masala and chutneys',cat:'south-indian',restaurant:'Malabar Cafe'},
+    {name:'Idli Sambar',price:79,img:'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=85',desc:'Soft idlis served with sambar and chutney',cat:'south-indian',restaurant:'Malabar Cafe'},
+    {name:'Kerala Parotta & Curry',price:159,img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85',desc:'Flaky parotta with a flavourful curry',cat:'south-indian',restaurant:'Malabar Cafe'},
+    {name:'Mango Smoothie',price:129,img:'https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=800&q=85',desc:'Cool mango smoothie',cat:'drink',restaurant:'Bean & Batter'},
+    {name:'Blueberry Cheesecake',price:179,img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=85',desc:'Creamy cheesecake with berry topping',cat:'dessert',restaurant:'Bean & Batter'},
+    {name:'Iced Latte',price:139,img:'cold-coffee.jpg',desc:'Espresso poured over chilled milk',cat:'drink',restaurant:'Bean & Batter'}
+   ];
+   const savedPrices = JSON.parse(
+    localStorage.getItem('fotopathDishPrices') || '{}'
+);
+
+dishes.forEach(d => {
+    if (savedPrices[d.name] !== undefined) {
+        d.price = savedPrices[d.name];
+    }
+});
+   const restaurants=[
+    {name:'Olive & Oven',cuisine:'Italian · Pizza · Pasta',rating:'4.8',time:'25–35 min',img:'restaurant1.jpg',desc:'Comforting Italian favourites, fresh from the oven.',tags:'italian pizza pasta cafe',menu:dishes.filter(d=>d.restaurant==='Olive & Oven').map(d=>d.name)},
+    {name:'Spice Route',cuisine:'Indian · Biryani · Curry',rating:'4.9',time:'20–30 min',img:'restaurant2.jpg',desc:'Big aromas, warm spices and Kerala-inspired favourites.',tags:'indian biryani curry',menu:dishes.filter(d=>d.restaurant==='Spice Route').map(d=>d.name)},
+    {name:'The Burger Bench',cuisine:'Burgers · Fast Food · Drinks',rating:'4.7',time:'20–30 min',img:'restaurant3.jpg',desc:'Stacked burgers, chilled drinks and easy comfort food.',tags:'burger fast food cafe',menu:dishes.filter(d=>d.restaurant==='The Burger Bench').map(d=>d.name)},
+    {name:'Wok & Roll',cuisine:'Asian · Chinese · Noodles',rating:'4.6',time:'25–35 min',img:'wok-roll-logo.svg',desc:'Comforting wok favourites, dumplings and bold Asian flavours.',tags:'asian chinese noodles',menu:dishes.filter(d=>d.restaurant==='Wok & Roll').map(d=>d.name)},
+    {name:'Malabar Cafe',cuisine:'Kerala · South Indian · Meals',rating:'4.8',time:'20–30 min',img:'malabar-cafe-logo.svg',desc:'Everyday South Indian favourites with a homestyle touch.',tags:'indian kerala south-indian',menu:dishes.filter(d=>d.restaurant==='Malabar Cafe').map(d=>d.name)},
+    {name:'Bean & Batter',cuisine:'Cafe · Coffee · Desserts',rating:'4.5',time:'15–25 min',img:'bean-batter-logo.svg',desc:'A sweet little stop for coffee, smoothies and dessert.',tags:'cafe dessert coffee',menu:dishes.filter(d=>d.restaurant==='Bean & Batter').map(d=>d.name)}
+   ];
+   let cart=JSON.parse(localStorage.getItem('fotopathCart')||'[]');
+   let favorites=JSON.parse(localStorage.getItem('fotopathFavorites')||'[]');
+   let profile=JSON.parse(localStorage.getItem('fotopathProfile')||'{"name":"Food Lover","email":"","phone":"","address":""}');
+   let lastFocus=null;
+   function updateNavProfile(){const el=document.getElementById('profileNavName');if(el)el.textContent=(profile.name||'Food Lover').trim()||'Food Lover';const b=document.querySelector('.profile-trigger');if(b)b.setAttribute('aria-label','Open profile for '+((profile.name||'Food Lover').trim()||'Food Lover'));}
+   function persist(){localStorage.setItem('fotopathCart',JSON.stringify(cart));localStorage.setItem('fotopathFavorites',JSON.stringify(favorites));localStorage.setItem('fotopathProfile',JSON.stringify(profile));updateCount();updateNavProfile()}
+   function updateCount(){const n=cart.reduce((s,x)=>s+x.qty,0);document.getElementById('orderCount').textContent=n;document.getElementById('floatingCount').textContent=n}
+   function showMenu(){document.getElementById('navlinks').classList.toggle('show')}
+   function showMessage(text){const el=document.getElementById('message');el.textContent=text;el.style.display='block';clearTimeout(window.msgTimer);window.msgTimer=setTimeout(()=>el.style.display='none',2600)}
+   function openModal(id){lastFocus=document.activeElement;const back=document.getElementById('modalBackdrop');back.classList.add('open');document.body.classList.add('modal-open');if(id==='profileModal')renderProfile();else if(id==='cartModal')renderCart();setTimeout(()=>back.querySelector('.modal-close').focus(),50)}
+   function closeModal(){document.getElementById('modalBackdrop').classList.remove('open');document.body.classList.remove('modal-open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+   function backdropClose(e){if(e.target.id==='modalBackdrop')closeModal()}
+   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+  
+function addFood(name) {
+    const d = dishes.find(x => x.name === name);
+
+    if (!d) return;
+
+    if (!isDishAvailable(name)) {
+        showMessage('Sorry, this dish is currently unavailable');
+        return;
+    }
+
+    const isRestaurantOpen =
+        restaurantAvailability[d.restaurant] !== false;
+
+    if (!isRestaurantOpen) {
+        showMessage('Sorry, this restaurant is currently closed');
+        return;
+    }
+
+    const found = cart.find(x => x.name === name);
+
+    if (found) {
+        found.qty++;
+    } else {
+        cart.push({...d, qty: 1});
+    }
+
+    persist();
+    showMessage(name + ' added to your bag');
+}
+
+   function changeQty(name,delta){const item=cart.find(x=>x.name===name);if(item)item.qty+=delta;cart=cart.filter(x=>x.qty>0);persist();renderCart()}
+   function renderCart(){const total=cart.reduce((s,x)=>s+x.price*x.qty,0);document.getElementById('modalContent').innerHTML=`<span class="tagline">YOUR BAG</span><h2 id="modalTitle">My order</h2><p>Everything you picked, all in one place.</p>${cart.length?cart.map(x=>`<div class="cart-row"><img src="${x.img}" alt="" style="width:58px;height:54px;object-fit:cover;border-radius:10px"><div class="grow"><h4>${x.name}</h4><small>₹${x.price} each</small></div><button class="mini-add" onclick="changeQty('${x.name.replace(/'/g,"\'")}',-1)">−</button><b>${x.qty}</b><button class="mini-add" onclick="changeQty('${x.name.replace(/'/g,"\'")}',1)">+</button></div>`).join(''):`<div class="empty-state"><div style="font-size:38px">🛍️</div><h3>Your bag is taking a little break</h3><p>Add a dish you love and it will show up here.</p><button class="modal-action" onclick="closeModal();document.getElementById('specials').scrollIntoView()">Explore dishes</button></div>`}<div class="modal-actions" style="justify-content:space-between;align-items:center"><strong>Total: ₹${total}</strong>${cart.length?'<button class="modal-action" onclick="checkout()">Continue to checkout →</button>':''}</div><p style="font-size:11px">Checkout preview: order placement is currently simulated.</p>`}
+   let appliedCoupon='';
+   const couponDeals={FOTOPATH10:{discount:10,label:'10% off'},WELCOME15:{discount:15,label:'15% off'}};
+   function checkout(){appliedCoupon='';renderCheckout()}
+   function renderCheckout(message=''){
+    const subtotal=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+    const deal=couponDeals[appliedCoupon];
+    const discount=deal?Math.round(subtotal*deal.discount)/100:0;
+    const total=Math.max(0,subtotal-discount);
+    document.getElementById('modalContent').innerHTML=`<span class="tagline">CHECKOUT</span><h2 id="modalTitle">Your order summary</h2><p>Everything looks delicious. Here's your total before you finish.</p>
+     <div class="modal-field" style="margin:18px 0;padding:16px;border:1px solid #eadfda;border-radius:14px;background:#fffaf7"><label for="couponCode">Have a coupon code?</label><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="couponCode" value="${appliedCoupon}" placeholder="Enter coupon code" autocomplete="off" style="flex:1;min-width:150px;text-transform:uppercase" onkeydown="if(event.key==='Enter'){event.preventDefault();applyCoupon()}"/><button class="modal-action" type="button" onclick="applyCoupon()">Apply</button></div><p style="font-size:12px;margin:10px 0 0;color:#75686b">Try <button type="button" onclick="useCoupon('FOTOPATH10')" style="border:0;background:none;color:#b84d35;text-decoration:underline;cursor:pointer;font-weight:700">FOTOPATH10</button> for 10% off or <button type="button" onclick="useCoupon('WELCOME15')" style="border:0;background:none;color:#b84d35;text-decoration:underline;cursor:pointer;font-weight:700">WELCOME15</button> for 15% off.</p>${message?`<p role="status" style="font-size:13px;font-weight:600;color:${message.startsWith('Applied')?'#247a49':'#b33a2b'};margin:10px 0 0">${message}</p>`:''}</div>
+     <div class="empty-state" style="text-align:left"><div style="display:flex;justify-content:space-between;gap:12px"><span>Subtotal</span><strong>₹${subtotal.toFixed(2)}</strong></div>${deal?`<div style="display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:#247a49"><span>${appliedCoupon} (${deal.discount}% off)</span><strong>−₹${discount.toFixed(2)}</strong></div>`:''}<hr style="border:0;border-top:1px solid #eadfda;margin:14px 0"><div style="display:flex;justify-content:space-between;gap:12px"><h3 style="margin:0">Order total</h3><h3 style="margin:0">₹${total.toFixed(2)}</h3></div><p style="margin-top:12px">This is a checkout preview. No payment has been taken and no order has been submitted.</p></div>
+     <div class="modal-actions"><button class="modal-action" onclick="closeModal()">Keep exploring</button><button class="modal-secondary" onclick="cart=[];appliedCoupon='';persist();renderCart();showMessage('Bag cleared')">Clear bag</button></div>`;
+   }
+   function applyCoupon(){const field=document.getElementById('couponCode');const code=(field?.value||'').trim().toUpperCase();if(!codeDealsSafe(code)){renderCheckout('Invalid coupon code. Try one of the codes shown above.');return}appliedCoupon=code;renderCheckout(`Applied ${code} — ${couponDeals[code].discount}% discount added!`)}
+   function codeDealsSafe(code){return Object.prototype.hasOwnProperty.call(couponDeals,code)}
+   function useCoupon(code){appliedCoupon=code;renderCheckout(`Applied ${code} — ${couponDeals[code].discount}% discount added!`)}
+   function renderProfile(){document.getElementById('modalContent').innerHTML=`<span class="tagline">YOUR ACCOUNT</span><h2 id="modalTitle">Your profile</h2><p>Keep your delivery details handy and save your favourite food spots.</p><div class="profile-summary"><img src="PFP.png" alt="Profile avatar"><div><strong>${escapeHTML(profile.name||'Food Lover')}</strong><div style="font-size:12px;color:#75686b">${escapeHTML(profile.email||'Add your email below')}</div><div style="font-size:12px;margin-top:5px">❤️ ${favorites.length} favourite dishes</div></div></div><form onsubmit="saveProfile(event)"><div class="modal-grid"><div class="modal-field"><label for="pName">Display name</label><input id="pName" value="${escapeAttr(profile.name)}" maxlength="60" required></div><div class="modal-field"><label for="pEmail">Email</label><input id="pEmail" type="email" value="${escapeAttr(profile.email)}" placeholder="you@example.com"></div><div class="modal-field"><label for="pPhone">Phone</label><input id="pPhone" type="tel" value="${escapeAttr(profile.phone)}" placeholder="Phone number"></div><div class="modal-field"><label for="pAddress">Delivery address</label><input id="pAddress" value="${escapeAttr(profile.address)}" placeholder="Area, city"></div></div><div class="modal-actions"><button class="modal-action" type="submit">Save profile</button><button class="modal-secondary" type="button" onclick="renderFavorites()">My favourites (${favorites.length})</button></div></form><p style="font-size:11px">Profile information is stored locally in this browser. Account synchronization is currently unavailable.</p>`}
+   function saveProfile(e){e.preventDefault();profile={name:document.getElementById('pName').value.trim(),email:document.getElementById('pEmail').value.trim(),phone:document.getElementById('pPhone').value.trim(),address:document.getElementById('pAddress').value.trim()};persist();renderProfile();showMessage('Profile saved on this device')}
+   function toggleFavorite(name){favorites=favorites.includes(name)?favorites.filter(x=>x!==name):[...favorites,name];persist();showMessage(favorites.includes(name)?'Added to favourites':'Removed from favourites');if(document.getElementById('modalBackdrop').classList.contains('open')&&document.getElementById('modalTitle')?.textContent==='Your favourites')renderFavorites()}
+   function renderFavorites(){document.getElementById('modalContent').innerHTML=`<span class="tagline">SAVED WITH LOVE</span><h2 id="modalTitle">Your favourites</h2>${favorites.length?favorites.map(name=>{const d=dishes.find(x=>x.name===name);return d?`<div class="menu-row"><img src="${d.img}" alt=""><div class="grow"><h4>${d.name}</h4><p>₹${d.price}</p></div><button class="mini-add" onclick="addFood('${d.name}');renderFavorites()">Add +</button><button class="favorite-btn" onclick="toggleFavorite('${d.name}');renderFavorites()">♥</button></div>`:''}).join(''):'<div class="empty-state"><h3>No favourites yet</h3><p>Tap the heart on any dish to keep it here.</p></div>'}<div class="modal-actions"><button class="modal-secondary" onclick="renderProfile()">← Back to profile</button></div>`}
+   
+
+  
+   
+   function renderRestaurantDirectory(){
+    const q=(document.getElementById('restaurantSearch')?.value||'').toLowerCase().trim();
+    const cuisine=document.getElementById('restaurantCuisine')?.value||'all';
+    const list=restaurants.filter(r=>(r.name+' '+r.cuisine+' '+r.tags).toLowerCase().includes(q)&&(cuisine==='all'||r.tags.includes(cuisine)));
+    document.getElementById('restaurantDirectory').innerHTML=list.length?list.map(r=>`<button class="directory-card" onclick="openRestaurantByName('${escapeAttr(r.name)}')"><img src="${r.img}" alt="${escapeAttr(r.name)}" loading="lazy"><div class="directory-card-body"><h3>${r.name}</h3><p>${r.cuisine}</p><p>${r.desc}</p><div class="directory-meta"><span>★ ${r.rating} · ${r.time}</span><span>View menu →</span></div></div></button>`).join(''):'<div class="empty-directory"><h3>No restaurants found</h3><p>Try another name or cuisine.</p></div>';
+   }
+   function openRestaurant(index){const r=restaurants[index];if(r)openRestaurantByName(r.name)}
+   function openRestaurantByName(name){
+    const r=restaurants.find(x=>x.name===name);if(!r)return;
+    const categories=[...new Set(r.menu.map(name=>dishes.find(d=>d.name===name)?.cat||'menu'))];
+    document.getElementById('restaurantMenuContent').innerHTML=`<div class="menu-page-hero"><img src="${r.img}" alt="${r.name}"><div><span class="tagline">RESTAURANT MENU</span><h2>${r.name}</h2><p>★ ${r.rating} · ${r.time} · ${r.cuisine}</p><p>${r.desc}</p><button class="modal-action" onclick="openModal('cartModal');renderCart()">View bag (${cart.reduce((s,x)=>s+x.qty,0)}) 🛍️</button></div></div>${categories.map(cat=>`<h3 class="menu-category-title">${cat==='drink'?'Drinks':cat==='dessert'?'Desserts':cat==='starter'?'Starters':cat==='sides'?'Sides & extras':cat==='curry'?'Curries':cat==='biryani'?'Biryani favourites':cat==='pasta'?'Pasta':cat==='pizza'?'Pizza':cat==='chinese'?'Wok favourites':cat==='south-indian'?'South Indian favourites':cat.charAt(0).toUpperCase()+cat.slice(1)}</h3><div class="menu-page-grid">${r.menu.map(name=>dishes.find(d=>d.name===name)).filter(d=>d&&d.cat===cat).map(d=>`<div class="menu-page-item"><img src="${d.img}" alt="${escapeAttr(d.name)}" loading="lazy"><div class="grow"><h4>${d.name}</h4><p>${d.desc}</p><span class="price">₹${d.price}</span></div><button class="mini-add" onclick="addFood('${escapeAttr(d.name)}')">Add +</button></div>`).join('')}</div>`).join('')}<p style="font-size:11px;color:#888;margin-top:24px">Restaurant menu, pricing and delivery estimates. Online ordering is currently simulated.</p>`;
+    showPage('menu');
+   }
+   function renderAllDishes(){document.getElementById('allDishDirectory').innerHTML=dishes.map(d=>`<article class="all-dish-card"><img src="${d.img}" alt="${escapeAttr(d.name)}" loading="lazy"><div><h3>${d.name}</h3><p>${d.restaurant} · ${d.desc}</p><div class="dish-bottom"><strong>₹${d.price}</strong><button class="mini-add" onclick="addFood('${escapeAttr(d.name)}')">Add +</button></div></div></article>`).join('')}
+   function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function escapeAttr(s=''){return escapeHTML(s)}
+   function filterFood(query){const q=(query||'').toLowerCase().trim();let count=0;document.querySelectorAll('.food-card').forEach(card=>{const ok=!q||(card.dataset.name+' '+card.innerText).toLowerCase().includes(q);card.style.display=ok?'block':'none';if(ok)count++});document.getElementById('noResults').style.display=count?'none':'block'}
+   function searchFood(){const q=document.getElementById('searchInput').value.trim();if(!q){showMessage('Type a dish or restaurant to search');return}filterFood(q);document.getElementById('specials').scrollIntoView({behavior:'smooth'})}
+   function showAllFood(){document.querySelectorAll('.food-card').forEach(x=>x.style.display='block');document.getElementById('noResults').style.display='none';document.getElementById('searchInput').value=''}
+   document.querySelectorAll('.category').forEach(a=>a.addEventListener('click',()=>{const txt=(a.querySelector('h3')?.textContent||'').toLowerCase();setTimeout(()=>filterFood(txt==='burgers'?'burger':txt==='drinks'?'drink':txt==='desserts'?'dessert':txt),50)}));
+   // Add an unobtrusive favourite control to each dish card.
+   document.querySelectorAll('.food-card').forEach(card=>{const title=card.querySelector('h3')?.textContent;if(!title)return;const btn=document.createElement('button');btn.className='favorite-btn';btn.style.cssText='position:absolute;top:12px;right:12px;z-index:2;background:#fffaf3eF';btn.title='Save to favourites';btn.setAttribute('aria-label','Save '+title+' to favourites');btn.textContent=favorites.includes(title)?'♥':'♡';btn.onclick=()=>{toggleFavorite(title);btn.textContent=favorites.includes(title)?'♥':'♡'};card.appendChild(btn)});
+   updateCount();updateNavProfile();renderRestaurantDirectory();const finishSplash=()=>setTimeout(()=>{const splash=document.getElementById('splash');if(splash)splash.classList.add('done')},2600);if(document.readyState==='complete'){finishSplash()}else{window.addEventListener('load',finishSplash,{once:true})}
+
+   /* ===== Requirement-page application layer ===== */
+   let orders=JSON.parse(localStorage.getItem('fotopathOrders')||'[]');
+   let activeOrderId=localStorage.getItem('fotopathActiveOrder')||'';
+   let checkoutCoupon='';
+   let checkoutDelivery='Standard delivery';
+   let kitchenAccepted=JSON.parse(localStorage.getItem('fotopathKitchenAccepted')||'false');
+   let adminAvailability = JSON.parse(
+    localStorage.getItem('fotopathAvailability') || '{}'
+);
+let restaurantAvailability = JSON.parse(
+    localStorage.getItem('fotopathRestaurantAvailability') || '{}'
+);
+
+function setRestaurantAvailability(name, value) {
+
+    restaurantAvailability[name] = value;
+
+    localStorage.setItem(
+        'fotopathRestaurantAvailability',
+        JSON.stringify(restaurantAvailability)
+    );
+
+    renderRestaurantAdmin();
+    renderRestaurantDetails(name);
+}
+function isDishAvailable(name) {
+    return adminAvailability[name] !== false;
+}
+
+function setDishAvailability(name, value) {
+    adminAvailability[name] = value;
+
+    localStorage.setItem(
+        'fotopathAvailability',
+        JSON.stringify(adminAvailability)
+    );
+
+    renderRestaurantAdmin();
+
+    if (window.currentDishName === name) {
+        renderDishDetail(name);
+    }
+
+
+let adminAvailability = JSON.parse(
+    localStorage.getItem('fotopathAvailability') || '{}'
+);
+
+let restaurantAvailability = JSON.parse(
+    localStorage.getItem('fotopathRestaurantAvailability') || '{}'
+);
+  }
+function setRestaurantAvailability(name, value) {
+    restaurantAvailability[name] = value;
+
+    localStorage.setItem(
+        'fotopathRestaurantAvailability',
+        JSON.stringify(restaurantAvailability)
+    );
+
+    renderRestaurantAdmin();
+
+    if (window.currentRestaurantName === name) {
+        renderRestaurantDetails(name);
+    }
+}
+
+function isDishAvailable(name) {
+    return adminAvailability[name] !== false;
+}
+
+function setDishAvailability(name, available) {
+    adminAvailability[name] = available;
+
+    localStorage.setItem(
+        'fotopathAvailability',
+        JSON.stringify(adminAvailability)
+    );
+
+    renderRestaurantAdmin();
+
+    if (window.currentDishName) {
+        renderDishDetail(window.currentDishName);
+    }
+}
+
+function saveOrders() {
+    localStorage.setItem('fotopathOrders', JSON.stringify(orders));
+    localStorage.setItem('fotopathActiveOrder', activeOrderId || '');
+}
+
+function money(n) {
+    return '₹' + Number(n || 0).toFixed(2);
+}
+
+function safeText(v) {
+    return escapeHTML(String(v ?? ''));
+}
+
+function currentOrder() {
+    return orders.find(o => o.id === activeOrderId) || orders[0] || null;
+}
+
+   function statusIndex(status){return ['Placed','Confirmed','Preparing','Ready','Out for Delivery','Delivered'].indexOf(status)}
+   function orderStatus(order){return order?.status||'Placed'}
+   function deliveryFee(){return checkoutDelivery==='Express delivery'?79:49}
+   function orderTotals(){const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0);const deal=couponDeals[checkoutCoupon];const discount=deal?Math.round(subtotal*deal.discount)/100:0;const fee=cart.length?deliveryFee():0;return {subtotal,discount,fee,total:Math.max(0,subtotal-discount+fee),deal}}
+
+   function openModal(id){
+    if(id==='cartModal'){showPage('cart');return}
+    lastFocus=document.activeElement;const back=document.getElementById('modalBackdrop');back.classList.add('open');document.body.classList.add('modal-open');
+    if(id==='profileModal')renderProfile();
+    setTimeout(()=>back.querySelector('.modal-close')?.focus(),50);
+   }
+
+   function showPage(page){
+    const ids=['homePage','restaurantsPage','restaurantMenuPage','dishesPage','aboutPage','page-contact','dishDetailPage','cartPage','checkoutPage','trackingPage','historyPage','kitchenPage','restaurantAdminPage','deliveryPage','platformAdminPage'];
+    ids.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none'});
+    const map = {
+    home: 'homePage',
+    restaurants: 'restaurantsPage',
+    menu: 'restaurantMenuPage',
+    dishes: 'dishesPage',
+    about: 'aboutPage',
+    contact: 'page-contact',
+    'dish-detail': 'dishDetailPage',
+    cart: 'cartPage',
+    checkout: 'checkoutPage',
+    tracking: 'trackingPage',
+    history: 'historyPage',
+    kitchen: 'kitchenPage',
+    'restaurant-admin': 'restaurantAdminPage',
+    delivery: 'deliveryPage',
+    'platform-admin': 'platformAdminPage'
+};
+    const target=document.getElementById(map[page]||'homePage');if(target)target.style.display='block';
+    document.getElementById('navlinks')?.classList.remove('show');
+    if(page==='restaurants')renderRestaurantDirectory();
+    if(page==='dishes')renderAllDishesEnhanced();
+    if(page==='menu' && window.currentRestaurantName)renderRestaurantDetails(window.currentRestaurantName);
+    if(page==='cart')renderCartPage();
+    if(page==='checkout')renderCheckoutPage();
+    if(page==='tracking')renderTracking();
+    if(page==='history')renderHistory();
+    if(page==='kitchen')renderKitchen();
+    if(page==='restaurant-admin')renderRestaurantAdmin();
+    if(page==='delivery')renderDelivery();
+    if(page==='platform-admin')renderPlatformAdmin();
+    window.scrollTo({top:0,behavior:'smooth'});
+   }
+
+   function openRestaurantByName(name){
+    const r=restaurants.find(x=>x.name===name);if(!r)return;
+    window.currentRestaurantName=r.name;renderRestaurantDetails(r.name);showPage('menu');
+   }
+   function renderRestaurantDetails(name){
+    const r=restaurants.find(x=>x.name===name);if(!r)return;
+    const cats=[...new Set(r.menu.map(n=>dishes.find(d=>d.name===n)?.cat||'menu'))];
+    const hours = r.hours || '10:00 AM – 11:00 PM';
+    const isOpen = restaurantAvailability[r.name] !== false;
+    document.getElementById('restaurantMenuContent').innerHTML=`
+     <div class="platform-head"><div><span class="tagline">RESTAURANT DETAILS</span><h2>${safeText(r.name)}</h2><p>${safeText(r.desc)}</p></div><div class="platform-actions"><button class="platform-btn" onclick="showPage('cart')">View cart (${cart.reduce((s,x)=>s+x.qty,0)})</button><button class="platform-btn secondary" onclick="showPage('restaurants')">All restaurants</button></div></div>
+     <div class="menu-page-hero"><img src="${r.img}" alt="${safeText(r.name)}"><div><div class="detail-meta"><span class="detail-chip">★ ${safeText(r.rating)}</span><span class="detail-chip">${safeText(r.time)}</span><span class="detail-chip">
+    ${isOpen ? 'Open' : 'Closed'} · ${hours}
+</span></div><p><strong>Cuisine:</strong> ${safeText(r.cuisine)}</p><p>Delivery information: estimated ${safeText(r.time)}, with current availability shown below.</p></div></div>
+     ${cats.map(cat=>`<h3 class="menu-category-title">${categoryLabel(cat)}</h3><div class="menu-page-grid">${r.menu.map(n=>dishes.find(d=>d.name===n)).filter(d=>d&&d.cat===cat).map(d=>`<div class="menu-page-item"><img src="${d.img}" alt="${safeText(d.name)}" loading="lazy"><div class="grow"><h4>${safeText(d.name)}</h4><p>${safeText(d.desc)}</p><span class="price">₹${d.price}</span></div><button class="mini-add" onclick="openDish('${safeText(d.name)}')">Details</button></div>`).join('')}</div>`).join('')}
+     <div class="panel-card"><h3>Restaurant information</h3><div class="data-row"><span>Rating</span><strong>★ ${safeText(r.rating)} / 5</strong></div><div class="data-row"><span>Delivery time</span><strong>${safeText(r.time)}</strong></div><div class="data-row"><span>Opening hours</span><strong>${hours}</strong></div><div class="data-row"><span>Availability</span><span class="status-pill ${isOpen?'green':'red'}">● ${isOpen?'Accepting orders':'Not accepting orders'}</span></div></div>`;
+   }
+   function categoryLabel(cat){return ({drink:'Drinks',dessert:'Desserts',starter:'Starters',sides:'Sides & extras',curry:'Curries',biryani:'Biryani favourites',pasta:'Pasta',pizza:'Pizza',chinese:'Wok favourites','south-indian':'South Indian favourites',burger:'Burgers'})[cat]||String(cat).replace(/-/g,' ')}
+
+   function openDish(name){
+    const d=dishes.find(x=>x.name===name);if(!d)return;window.currentDishName=d.name;showPage('dish-detail');renderDishDetail(d.name)
+   }
+   function renderDishDetail(name){
+    const d=dishes.find(x=>x.name===name);if(!d)return;
+    const r=restaurants.find(x=>x.name===d.restaurant);
+    const available =
+    isDishAvailable(d.name) &&
+    restaurantAvailability[d.restaurant] !== false;
+    document.getElementById('dishDetailContent').innerHTML=`<div class="dish-detail-grid"><img class="dish-detail-image" src="${d.img}" alt="${safeText(d.name)}"><div><span class="tagline">DISH DETAILS</span><h2 style="font-size:36px;margin:12px 0 6px">${safeText(d.name)}</h2><p style="color:#776a68">${safeText(d.desc)}.</p><div class="detail-price">₹${d.price}</div><div class="detail-meta"><span class="detail-chip">★ 4.8</span><span class="detail-chip">${safeText(categoryLabel(d.cat))}</span><span class="detail-chip ${available?'':'status-pill red'}">${available?'Available':'Currently unavailable'}</span></div><div class="panel-card"><h3>Add-ons</h3><label class="toggle"><input type="checkbox" id="addonCheese"> Extra cheese +₹30</label><br><label class="toggle"><input type="checkbox" id="addonSauce"> Signature sauce +₹20</label><div class="qty-control"><button onclick="dishQty(-1)">−</button><strong id="dishQty">1</strong><button onclick="dishQty(1)">+</button></div><button class="platform-btn" ${available?'':'disabled'} onclick="addDishFromDetail('${safeText(d.name)}')">Add to cart</button></div><div class="panel-card"><h3>Restaurant</h3><div class="data-row"><span>${safeText(d.restaurant)}</span><button class="platform-btn secondary" onclick="openRestaurantByName('${safeText(d.restaurant)}')">View restaurant →</button></div><div class="data-row"><span>Delivery</span><strong>${r?safeText(r.time):'20–35 min'}</strong></div></div></div></div>`;
+    window.dishQuantity=1;
+   }
+   function dishQty(delta){window.dishQuantity=Math.max(1,Math.min(20,(window.dishQuantity||1)+delta));const el=document.getElementById('dishQty');if(el)el.textContent=window.dishQuantity}
+   function addDishFromDetail(name){const d=dishes.find(x=>x.name===name);if(!d)return;const extra=(document.getElementById('addonCheese')?.checked?30:0)+(document.getElementById('addonSauce')?.checked?20:0);for(let i=0;i<(window.dishQuantity||1);i++)addFood(name);if(extra){const item=cart.find(x=>x.name===name);if(item){item.price=d.price+extra;item.addons=extra;persist()}}showMessage(`${name} added with selected quantity`);showPage('cart')}
+
+   function renderAllDishesEnhanced(){
+    const box=document.getElementById('allDishDirectory');if(!box)return;
+    box.innerHTML=dishes.map(d=>`<article class="all-dish-card" style="cursor:pointer" onclick="openDish('${safeText(d.name)}')"><img src="${d.img}" alt="${safeText(d.name)}" loading="lazy"><div><h3>${safeText(d.name)}</h3><p>${safeText(d.restaurant)} · ${safeText(d.desc)}</p><div class="dish-bottom"><strong>₹${d.price}</strong><button class="mini-add" onclick="event.stopPropagation();addFood('${safeText(d.name)}')">Add +</button></div></div></article>`).join('')
+   }
+
+   function renderCartPage(){
+    const box=document.getElementById('cartPageContent');if(!box)return;
+    const t=orderTotals();
+    box.innerHTML=cart.length?`<div class="panel-grid"><div class="panel-card"><h3>Items & quantities</h3>${cart.map(x=>`<div class="data-row"><div style="display:flex;align-items:center;gap:12px"><img src="${x.img}" alt="" style="width:60px;height:55px;object-fit:cover;border-radius:11px"><div><strong>${safeText(x.name)}</strong><div class="muted">₹${x.price} each</div></div></div><div style="display:flex;align-items:center;gap:8px"><button class="mini-add" onclick="changeQtyPage('${safeText(x.name)}',-1)">−</button><strong>${x.qty}</strong><button class="mini-add" onclick="changeQtyPage('${safeText(x.name)}',1)">+</button></div></div>`).join('')}<div class="data-row"><span>Subtotal</span><strong>${money(t.subtotal)}</strong></div></div><div class="panel-card"><h3>Cart summary</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><input id="cartCoupon" value="${safeText(checkoutCoupon)}" placeholder="Coupon code" style="flex:1;min-width:160px;padding:11px;border:1px solid #e6d9d0;border-radius:11px;text-transform:uppercase"><button class="platform-btn" onclick="applyCartCoupon()">Apply</button></div><p style="font-size:11px;color:#776a68">Try FOTOPATH10 or WELCOME15.</p><div class="data-row"><span>Subtotal</span><strong>${money(t.subtotal)}</strong></div>${t.deal?`<div class="data-row" style="color:#247647"><span>${t.deal.label}</span><strong>−${money(t.discount)}</strong></div>`:''}<div class="data-row"><span>Delivery fee</span><strong>${money(t.fee)}</strong></div><div class="data-row"><span>Total</span><strong class="checkout-total">${money(t.total)}</strong></div><button class="platform-btn" ${cart.length?'':'disabled'} onclick="showPage('checkout')">Continue to checkout →</button><button class="platform-btn secondary" style="margin-left:8px" onclick="cart=[];checkoutCoupon='';persist();renderCartPage();showMessage('Cart cleared')">Clear cart</button></div></div>`:`<div class="empty-state"><div style="font-size:45px">🛍️</div><h3>Your cart is empty</h3><p>Add dishes from the restaurant or dish details pages.</p><button class="platform-btn" onclick="showPage('dishes')">Explore dishes</button></div>`;
+   }
+   function applyCartCoupon(){const code=(document.getElementById('cartCoupon')?.value||'').trim().toUpperCase();if(!couponDeals[code]){showMessage('Invalid coupon code');return}checkoutCoupon=code;renderCartPage();showMessage(code+' applied')}
+   function changeQtyPage(name,delta){changeQty(name,delta);renderCartPage()}
+
+   function renderCheckoutPage(){
+    const box=document.getElementById('checkoutPageContent');if(!box)return;
+    if(!cart.length){box.innerHTML='<div class="empty-state"><h3>Your cart is empty</h3><p>Add at least one item before checkout.</p><button class="platform-btn" onclick="showPage(\'dishes\')">Browse dishes</button></div>';return}
+    const t=orderTotals();
+    box.innerHTML=`<div class="checkout-layout"><div><div class="panel-card"><h3>Delivery address</h3><div class="form-grid"><div class="form-field full"><label for="checkoutAddress">Address</label><input id="checkoutAddress" value="${safeText(profile.address||'')}" placeholder="House / street / area" required></div><div class="form-field"><label for="checkoutCity">City</label><input id="checkoutCity" placeholder="Kochi"></div><div class="form-field"><label for="checkoutPhone">Phone</label><input id="checkoutPhone" value="${safeText(profile.phone||'')}" placeholder="10-digit phone"></div></div></div><div class="panel-card"><h3>Delivery option</h3><div class="form-field"><select id="deliveryOption" onchange="checkoutDelivery=this.value;renderCheckoutPage()"><option ${checkoutDelivery==='Standard delivery'?'selected':''}>Standard delivery</option><option ${checkoutDelivery==='Express delivery'?'selected':''}>Express delivery</option></select></div><p style="font-size:12px;color:#776a68">Standard: ₹49 · Express: ₹79. Delivery time is simulated.</p></div><div class="panel-card"><h3>Payment</h3><div class="form-field"><label for="paymentMethod">Payment method</label><select id="paymentMethod"><option>Cash on Delivery</option><option>UPI (simulated)</option><option>Card (simulated)</option></select></div><p style="font-size:12px;color:#776a68">Payment processing is currently simulated for this interface.</p></div><div class="panel-card"><h3>Coupon</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="checkoutCoupon" value="${safeText(checkoutCoupon)}" placeholder="FOTOPATH10 or WELCOME15" style="flex:1;min-width:190px;padding:12px;border:1px solid #e6d9d0;border-radius:11px;text-transform:uppercase"><button class="platform-btn" onclick="applyCheckoutCoupon()">Apply</button></div><p style="font-size:12px;color:#776a68">Available: <b>FOTOPATH10</b> (10% off) · <b>WELCOME15</b> (15% off)</p></div></div><div class="checkout-summary"><div class="panel-card"><h3>Order summary</h3>${cart.map(x=>`<div class="data-row"><span>${safeText(x.name)} × ${x.qty}</span><strong>${money(x.price*x.qty)}</strong></div>`).join('')}<div class="data-row"><span>Subtotal</span><strong>${money(t.subtotal)}</strong></div>${t.deal?`<div class="data-row" style="color:#247647"><span>${t.deal.label}</span><strong>−${money(t.discount)}</strong></div>`:''}<div class="data-row"><span>Delivery fee</span><strong>${money(t.fee)}</strong></div><div class="data-row"><strong>Total</strong><strong class="checkout-total">${money(t.total)}</strong></div><button class="platform-btn" style="width:100%;margin-top:12px" onclick="placeOrder()">Confirm & place order</button><p style="font-size:11px;color:#887b78;margin-top:12px">Order confirmation and payment processing are currently simulated.</p></div></div></div>`;
+   }
+   function applyCheckoutCoupon(){const code=(document.getElementById('checkoutCoupon')?.value||'').trim().toUpperCase();if(!couponDeals[code]){showMessage('Invalid coupon code');return}checkoutCoupon=code;renderCheckoutPage();showMessage(code+' applied')}
+   function applyCoupon(){applyCheckoutCoupon()}
+   function useCoupon(code){checkoutCoupon=code;renderCheckoutPage()}
+   function checkout(){showPage('checkout')}
+
+   function placeOrder(){
+    if(!cart.length)return;const address=(document.getElementById('checkoutAddress')?.value||profile.address||'Delivery address').trim();const city=(document.getElementById('checkoutCity')?.value||'Kochi').trim();const phone=(document.getElementById('checkoutPhone')?.value||profile.phone||'').trim();
+    profile={...profile,address:address+(city?', '+city:''),phone};persist();const t=orderTotals();const order={id:'FP-'+Date.now().toString().slice(-8),createdAt:new Date().toLocaleString('en-IN'),items:cart.map(x=>({...x})),subtotal:t.subtotal,discount:t.discount,deliveryFee:t.fee,total:t.total,address:profile.address,payment:document.getElementById('paymentMethod')?.value||'Cash on Delivery',status:'Placed',cancelled:false};orders.unshift(order);activeOrderId=order.id;saveOrders();cart=[];checkoutCoupon='';persist();showMessage('Order placed successfully');showPage('tracking')
+   }
+
+   function advanceOrder(status){const o=currentOrder();if(!o||o.cancelled)return;o.status=status;saveOrders();renderTracking();renderHistory();renderKitchen();renderDelivery();showMessage('Order status updated to '+status)}
+   function renderTracking(){
+    const box=document.getElementById('trackingContent');if(!box)return;const o=currentOrder();
+    if(!o){box.innerHTML='<div class="empty-state"><h3>No active order</h3><p>Place an order from checkout to see tracking here.</p><button class="platform-btn" onclick="showPage(\'dishes\')">Order food</button></div>';return}
+    const steps=['Placed','Confirmed','Preparing','Ready','Out for Delivery','Delivered'];const idx=statusIndex(o.status);box.innerHTML=`<div class="panel-grid"><div class="panel-card"><h3>Order ${safeText(o.id)}</h3><p style="color:#776a68">Placed ${safeText(o.createdAt)} · ${safeText(o.payment)}</p><div class="timeline">${steps.map((s,i)=>`<div class="timeline-step ${i<idx?'done':''} ${i===idx?'active':''}"><div class="timeline-dot">${i<idx?'✓':i+1}</div><div><h4>${s}</h4><p>${i===idx?'Current status':i<idx?'Completed':'Waiting for this stage'}</p></div></div>`).join('')}</div></div><div class="panel-card"><h3>Delivery details</h3><div class="data-row"><span>Address</span><strong>${safeText(o.address)}</strong></div><div class="data-row"><span>Total</span><strong>${money(o.total)}</strong></div><div class="data-row"><span>Status</span><span class="status-pill ${o.status==='Delivered'?'green':'blue'}">● ${safeText(o.status)}</span></div><h3 style="margin-top:22px">Order controls</h3><div class="platform-actions">${steps.map((s,i)=>`<button class="platform-btn ${i===idx?'secondary':''}" onclick="advanceOrder('${s}')">${s}</button>`).join('')}</div></div></div>`;
+   }
+
+   function renderHistory(){
+    const box=document.getElementById('historyContent');if(!box)return;
+    if(!orders.length){box.innerHTML='<div class="empty-state"><h3>No past orders</h3><p>Your completed orders will appear here.</p></div>';return}
+    box.innerHTML=orders.map(o=>`<div class="order-card"><div class="order-card-head"><div><h4>${safeText(o.id)}</h4><div class="muted">${safeText(o.createdAt)}</div></div><span class="status-pill ${o.cancelled?'red':o.status==='Delivered'?'green':'blue'}">${o.cancelled?'Cancelled':safeText(o.status)}</span></div><div class="order-items">${o.items.map(i=>safeText(i.name)+' × '+i.qty).join(' · ')}</div><div class="data-row"><span>Total</span><strong>${money(o.total)}</strong></div><div class="platform-actions" style="margin-top:10px"><button class="platform-btn" onclick="reorder('${safeText(o.id)}')">Reorder</button>${!o.cancelled&&o.status==='Placed'?`<button class="platform-btn secondary" onclick="cancelOrder('${safeText(o.id)}')">Cancel</button>`:''}<button class="platform-btn secondary" onclick="activeOrderId='${safeText(o.id)}';saveOrders();showPage('tracking')">Track</button></div></div>`).join('');
+   }
+   function reorder(id){const o=orders.find(x=>x.id===id);if(!o)return;cart=o.items.map(x=>({...x}));persist();showPage('cart');showMessage('Items added to cart for reorder')}
+   function cancelOrder(id){const o=orders.find(x=>x.id===id);if(!o)return;o.cancelled=true;o.status='Cancelled';saveOrders();renderHistory();showMessage('Order cancelled')}
+
+  function updateOrderById(orderId, nextStatus) {
+  const targetOrder = orders.find((o) => o.id === orderId);
+  if (!targetOrder) return;
+
+  if (nextStatus === 'Cancelled') {
+    targetOrder.cancelled = true;
+    targetOrder.status = 'Cancelled';
+    saveOrders();
+    renderKitchen();
+    renderDelivery();
+    renderTracking();
+    renderHistory();
+    showMessage(`Order ${orderId} cancelled`);
+    return;
+  }
+
+  targetOrder.cancelled = false;
+  targetOrder.status = nextStatus;
+  activeOrderId = targetOrder.id;
+  saveOrders();
+  renderKitchen();
+  renderDelivery();
+  renderTracking();
+  renderHistory();
+  showMessage(`Order ${orderId} updated to ${nextStatus}`);
+}
+
+function renderKitchen() {
+  const container = document.getElementById('kitchenContent');
+  if (!container) return;
+
+  const incomingCount = orders.filter((o) => !o.cancelled && o.status === 'Placed').length;
+  const preparingCount = orders.filter((o) => !o.cancelled && o.status === 'Preparing').length;
+  const readyCount = orders.filter((o) => !o.cancelled && o.status === 'Ready').length;
+  const deliveredCount = orders.filter((o) => !o.cancelled && o.status === 'Delivered').length;
+
+  const queueOrders = orders.filter(
+    (o) => !o.cancelled && ['Placed', 'Confirmed', 'Preparing', 'Ready'].includes(o.status)
+  );
+
+  container.innerHTML = `
+    <div class="platform-grid">
+      <div class="stat-card">
+        <small>Incoming orders</small>
+        <strong>${incomingCount}</strong>
+        <span>Needs confirmation</span>
+      </div>
+      <div class="stat-card">
+        <small>Preparing</small>
+        <strong>${preparingCount}</strong>
+        <span>Kitchen queue</span>
+      </div>
+      <div class="stat-card">
+        <small>Ready</small>
+        <strong>${readyCount}</strong>
+        <span>Waiting for pickup</span>
+      </div>
+      <div class="stat-card">
+        <small>Completed</small>
+        <strong>${deliveredCount}</strong>
+        <span>Delivered orders</span>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h3>Preparation queue (${queueOrders.length})</h3>
+      ${
+        queueOrders.length
+          ? queueOrders
+              .map(
+                (order) => `
+            <div class="order-card">
+              <div class="order-card-head">
+                <div>
+                  <h4>${safeText(order.id)}</h4>
+                  <div class="muted">${safeText(order.address)} · ${safeText(order.createdAt)}</div>
+                </div>
+                <span class="status-pill">${safeText(order.status)}</span>
+              </div>
+              <div class="order-items">
+                ${order.items.map((item) => `${safeText(item.name)} × ${item.qty}`).join(' · ')}
+              </div>
+              <div class="platform-actions">
+                <button class="platform-btn" onclick="updateOrderById('${escapeAttr(order.id)}', 'Confirmed')">Accept order</button>
+                <button class="platform-btn danger" onclick="updateOrderById('${escapeAttr(order.id)}', 'Cancelled')">Reject</button>
+                <button class="platform-btn" onclick="updateOrderById('${escapeAttr(order.id)}', 'Preparing')">Mark preparing</button>
+                <button class="platform-btn" onclick="updateOrderById('${escapeAttr(order.id)}', 'Ready')">Mark ready</button>
+              </div>
+            </div>
+          `
+              )
+              .join('')
+          : '<div class="empty-state">No active orders in the kitchen queue right now.</div>'
+      }
+    </div>
+  `;
+}
+   function rejectKitchenOrder(){const o=currentOrder();if(!o)return;o.cancelled=true;o.status='Cancelled';saveOrders();renderKitchen();renderHistory();renderDelivery();showMessage('Order rejected by kitchen')}
+   function kitchenSet(status){advanceOrder(status);kitchenAccepted=status!=='Placed';localStorage.setItem('fotopathKitchenAccepted',JSON.stringify(kitchenAccepted));renderKitchen()}
+
+  
+function updateDishPrice(index, value) {
+
+    const price = Number(value);
+
+    if (!dishes[index] || !Number.isFinite(price) || price <= 0) {
+        showMessage("Enter a valid price");
+        renderRestaurantAdmin();
+        return;
+    }
+
+    dishes[index].price = price;
+
+    const savedPrices = {};
+
+    dishes.forEach(d => {
+        savedPrices[d.name] = d.price;
+    });
+
+    localStorage.setItem(
+        'fotopathDishPrices',
+        JSON.stringify(savedPrices)
+    );
+
+    renderRestaurantAdmin();
+    showMessage("Dish price updated");
+}
+
+function renderRestaurantAdmin() {
+
+    const box = document.getElementById('restaurantAdminContent');
+
+    if (!box) return;
+
+    const sales = orders
+        .filter(o => !o.cancelled)
+        .reduce((sum, o) => sum + o.total, 0);
+
+    const categories = [...new Set(dishes.map(d => d.cat))];
+
+    box.innerHTML = `
+
+        <div class="platform-grid">
+
+            <div class="stat-card">
+                <small>Menu items</small>
+                <strong>${dishes.length}</strong>
+            </div>
+
+            <div class="stat-card">
+                <small>Categories</small>
+                <strong>${categories.length}</strong>
+            </div>
+
+            <div class="stat-card">
+                <small>Orders</small>
+                <strong>${orders.filter(o => !o.cancelled).length}</strong>
+            </div>
+
+            <div class="stat-card">
+                <small>Sales</small>
+                <strong>${money(sales)}</strong>
+            </div>
+
+        </div>
+
+        <div class="panel-card">
+
+            <h3>Menu Management</h3>
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Dish</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Availability</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    ${dishes.map((d, index) => `
+
+                        <tr>
+
+                            <td>${safeText(d.name)}</td>
+
+                            <td>${safeText(categoryLabel(d.cat))}</td>
+
+                            <td>
+                                <input
+                                    type="number"
+                                    min="1"
+                                    value="${d.price}"
+                                    style="width:80px"
+                                    onchange="updateDishPrice(${index}, this.value)"
+                                >
+                            </td>
+
+                            <td>
+                                <input
+                                    type="checkbox"
+                                    ${isDishAvailable(d.name) ? 'checked' : ''}
+                                    onchange="setDishAvailability(
+                                        '${escapeAttr(d.name)}',
+                                        this.checked
+                                    )"
+                                >
+                                Available
+                            </td>
+
+                        </tr>
+
+                    `).join('')}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="panel-card">
+
+            <h3>Offers</h3>
+
+            <div class="data-row">
+                <span>FOTOPATH10</span>
+                <strong>10% off</strong>
+            </div>
+
+            <div class="data-row">
+                <span>WELCOME15</span>
+                <strong>15% off</strong>
+            </div>
+
+        </div>
+
+    `;
+}
+
+
+  function renderDelivery() {
+  const container = document.getElementById('deliveryContent');
+  if (!container) return;
+
+  const readyOrders = orders.filter((o) => !o.cancelled && o.status === 'Ready');
+  const outForDeliveryOrders = orders.filter((o) => !o.cancelled && o.status === 'Out for Delivery');
+  const deliveredOrders = orders.filter((o) => !o.cancelled && o.status === 'Delivered');
+  const assignedOrders = orders.filter(
+    (o) => !o.cancelled && ['Ready', 'Out for Delivery'].includes(o.status)
+  );
+
+  container.innerHTML = `
+    <div class="platform-grid">
+      <div class="stat-card">
+        <small>Assigned</small>
+        <strong>${assignedOrders.length}</strong>
+        <span>Active delivery tasks</span>
+      </div>
+      <div class="stat-card">
+        <small>Pickup</small>
+        <strong>${readyOrders.length}</strong>
+        <span>Ready at kitchen</span>
+      </div>
+      <div class="stat-card">
+        <small>Out for delivery</small>
+        <strong>${outForDeliveryOrders.length}</strong>
+        <span>On the road</span>
+      </div>
+      <div class="stat-card">
+        <small>Completed</small>
+        <strong>${deliveredOrders.length}</strong>
+        <span>Delivered orders</span>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h3>Assigned orders (${assignedOrders.length})</h3>
+      ${
+        assignedOrders.length
+          ? assignedOrders
+              .map(
+                (order) => `
+            <div class="order-card">
+              <div class="order-card-head">
+                <div>
+                  <h4>${safeText(order.id)}</h4>
+                  <div class="muted">${safeText(order.address)} · Total: ${money(order.total)}</div>
+                </div>
+                <span class="status-pill blue">${safeText(order.status)}</span>
+              </div>
+              <div class="order-items">
+                ${order.items.map((item) => `${safeText(item.name)} × ${item.qty}`).join(' · ')}
+              </div>
+              <div class="platform-actions">
+                <button class="platform-btn" onclick="updateOrderById('${escapeAttr(order.id)}', 'Out for Delivery')">Pickup / Out for Delivery</button>
+                <button class="platform-btn" onclick="updateOrderById('${escapeAttr(order.id)}', 'Delivered')">Mark delivered</button>
+              </div>
+            </div>
+          `
+              )
+              .join('')
+          : '<div class="empty-state">No assigned deliveries right now. Mark an order as Ready from the Kitchen Dashboard first.</div>'
+      }
+    </div>
+  `;
+}
+   let isAdminAuthenticated = sessionStorage.getItem('fotopathAdminAuth') === 'true';
+
+function handleAdminLogin(event) {
+  event.preventDefault();
+
+  const username = document.getElementById('adminUsername')?.value.trim() || '';
+  const password = document.getElementById('adminPassword')?.value.trim() || '';
+  const errorMessage = document.getElementById('adminLoginError');
+
+  if (username === 'admin' && password === 'admin123') {
+    isAdminAuthenticated = true;
+    sessionStorage.setItem('fotopathAdminAuth', 'true');
+    if (errorMessage) errorMessage.style.display = 'none';
+    showMessage('Welcome back, Admin');
+    renderPlatformAdmin();
+  } else if (errorMessage) {
+    errorMessage.style.display = 'block';
+  }
+}
+
+function handleAdminLogout() {
+  isAdminAuthenticated = false;
+  sessionStorage.removeItem('fotopathAdminAuth');
+  showMessage('Signed out');
+  renderPlatformAdmin();
+}
+
+function renderAdminLoginForm() {
+  return `
+    <div class="panel-card" style="max-width:440px;margin:12px auto">
+      <span class="tagline">RESTRICTED ACCESS</span>
+      <h3 style="margin-top:12px">Platform Admin Login</h3>
+      <p class="muted" style="margin-bottom:16px">
+        Sign in to manage restaurants, users, staff, categories, and reports.
+      </p>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-field">
+          <label for="adminUsername">Username</label>
+          <input id="adminUsername" type="text" placeholder="admin" required>
+        </div>
+        <div class="form-field">
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" type="password" placeholder="••••••••" required>
+        </div>
+        <p id="adminLoginError" style="display:none;color:#a63832;font-size:12px;font-weight:700;margin:8px 0">
+          Incorrect username or password. Please try again.
+        </p>
+        <button type="submit" class="platform-btn" style="width:100%;margin-top:6px">
+          Sign in
+        </button>
+      </form>
+      <p style="font-size:11px;color:#887b78;margin-top:14px">
+        Demo login: <strong>admin</strong> / <strong>admin123</strong>
+      </p>
+    </div>
+  `;
+}
+
+function renderPlatformAdmin() {
+  const container = document.getElementById('platformAdminContent');
+  if (!container) return;
+
+  if (!isAdminAuthenticated) {
+    container.innerHTML = renderAdminLoginForm();
+    return;
+  }
+
+  const totalRestaurants = restaurants.length;
+  const activeOrders = orders.filter((order) => !order.cancelled);
+  const completedCount = orders.filter((order) => order.status === 'Delivered').length;
+  const cancelledCount = orders.filter((order) => order.cancelled).length;
+  const totalRevenue = activeOrders.reduce((sum, order) => sum + order.total, 0);
+  const estimatedUsers = orders.length
+    ? Math.max(3, new Set(orders.map((order) => order.address)).size)
+    : 3;
+  const staffCount = 6;
+
+  container.innerHTML = `
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+      <button class="platform-btn secondary" onclick="handleAdminLogout()">Sign out</button>
+    </div>
+
+    <div class="platform-grid">
+      <div class="stat-card">
+        <small>Restaurants</small>
+        <strong>${totalRestaurants}</strong>
+        <span>Registered restaurants</span>
+      </div>
+      <div class="stat-card">
+        <small>Users</small>
+        <strong>${estimatedUsers}</strong>
+        <span>Customer accounts</span>
+      </div>
+      <div class="stat-card">
+        <small>Staff</small>
+        <strong>${staffCount}</strong>
+        <span>Kitchen + delivery</span>
+      </div>
+      <div class="stat-card">
+        <small>Revenue</small>
+        <strong>${money(totalRevenue)}</strong>
+        <span>Platform volume</span>
+      </div>
+    </div>
+
+    <div class="panel-grid">
+      <div class="panel-card">
+        <h3>Management</h3>
+        <div class="data-row">
+          <span>Restaurants</span>
+          <button class="platform-btn secondary" onclick="showPage('restaurants')">Manage →</button>
+        </div>
+        <div class="data-row">
+          <span>Users</span>
+          <button class="platform-btn secondary" onclick="showMessage('User management opened')">Open →</button>
+        </div>
+        <div class="data-row">
+          <span>Staff</span>
+          <button class="platform-btn secondary" onclick="showMessage('Staff management opened')">Open →</button>
+        </div>
+        <div class="data-row">
+          <span>Categories</span>
+          <button class="platform-btn secondary" onclick="showMessage('Category management opened')">Open →</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Reports</h3>
+        <div class="data-row">
+          <span>Total orders</span>
+          <strong>${orders.length}</strong>
+        </div>
+        <div class="data-row">
+          <span>Completed</span>
+          <strong>${completedCount}</strong>
+        </div>
+        <div class="data-row">
+          <span>Cancelled</span>
+          <strong>${cancelledCount}</strong>
+        </div>
+        <div class="data-row">
+          <span>Conversion-ready sales</span>
+          <strong>${money(totalRevenue)}</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h3>Quick role access</h3>
+      <div class="role-links">
+        <button onclick="showPage('kitchen')"><b>Kitchen</b><span>Preparation queue</span></button>
+        <button onclick="showPage('restaurant-admin')"><b>Restaurant Admin</b><span>Menu & sales</span></button>
+        <button onclick="showPage('delivery')"><b>Delivery</b><span>Assigned orders</span></button>
+        <button onclick="showPage('tracking')"><b>Tracking</b><span>Customer status</span></button>
+        <button onclick="showPage('history')"><b>History</b><span>Past orders</span></button>
+      </div>
+    </div>
+  `;
+}
+
+   // Make the existing restaurant and dish controls lead to the dedicated requirement pages.
+   document.addEventListener('click',e=>{
+    const card=e.target.closest('.food-card');
+    if(card && !e.target.closest('button')){const title=card.querySelector('h3')?.textContent;if(title)openDish(title)}
+   });
+// Your existing JavaScript code...
+
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    document.getElementById("contactSuccess").style.display = "block";
+
+    this.reset();
+});
+
+</script>
+  </script>
+
+</body>
+</html>

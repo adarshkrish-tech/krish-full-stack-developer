@@ -1,0 +1,49 @@
+<section id="page-contact" class="page">
+    <div class="container">
+
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you!</p>
+
+        <form id="contactForm">
+
+            <label for="contactName">Your Name</label>
+            <input
+                type="text"
+                id="contactName"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="contactEmail">Email Address</label>
+            <input
+                type="email"
+                id="contactEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="contactSubject">Subject</label>
+            <input
+                type="text"
+                id="contactSubject"
+                placeholder="Enter subject"
+                required
+            >
+
+            <label for="contactMessage">Message</label>
+            <textarea
+                id="contactMessage"
+                placeholder="Write your message"
+                required
+            ></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+        <p id="contactSuccess" style="display:none;">
+            Thank you! Your message has been submitted.
+        </p>
+
+    </div>
+</section>
