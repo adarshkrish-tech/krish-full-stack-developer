@@ -1,0 +1,106 @@
+/* Fotopath Kitchen Dashboard — extracted page and required styles */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  color: #211d1b;
+  background: #fffdf9;
+}
+button { font: inherit; }
+.platform-page {
+  min-height: 75vh;
+  padding: 34px 0 70px;
+  background: #fffaf3;
+  animation: fadeIn .25s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.container { width: min(1160px, 91%); margin: 0 auto; }
+.platform-shell { max-width: 1180px; }
+.back-link {
+  border: 0; background: transparent; color: #b94d0b;
+  font-weight: 800; cursor: pointer; padding: 8px 0; margin-bottom: 14px;
+}
+.platform-head {
+  display: flex; justify-content: space-between; gap: 20px;
+  align-items: flex-end; margin-bottom: 25px;
+}
+.platform-head h1 {
+  margin: 5px 0 8px; font-size: 34px; letter-spacing: -1px;
+}
+.platform-head p {
+  margin: 0; color: #776a68; line-height: 1.6; max-width: 720px;
+}
+.tagline {
+  display: inline-block; background: #fff0e5; color: #c65a13;
+  border-radius: 30px; padding: 7px 11px; font-size: 11px;
+  font-weight: 800; letter-spacing: .6px;
+}
+.platform-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px; margin: 20px 0;
+}
+.stat-card {
+  background: #fff; border: 1px solid #eee2d8;
+  border-radius: 17px; padding: 18px;
+  box-shadow: 0 6px 20px #48230b08;
+}
+.stat-card small { color: #887b78; font-weight: 700; }
+.stat-card strong { display: block; font-size: 28px; margin-top: 8px; }
+.stat-card span { display: block; color: #2c8151; font-size: 11px; margin-top: 5px; }
+.panel-card {
+  background: #fff; border: 1px solid #eee2d8;
+  border-radius: 20px; padding: 20px; margin-top: 18px;
+  box-shadow: 0 7px 24px #48230b08;
+}
+.panel-card h3 { margin: 0 0 14px; }
+.order-card {
+  border: 1px solid #eee2d8; background: #fff;
+  border-radius: 15px; padding: 15px; margin-bottom: 12px;
+}
+.order-card-head {
+  display: flex; justify-content: space-between;
+  gap: 10px; align-items: center;
+}
+.order-card h4 { margin: 0; }
+.muted { color: #887b78; font-size: 12px; margin-top: 4px; }
+.order-items {
+  color: #766a68; font-size: 12px;
+  line-height: 1.6; margin: 8px 0;
+}
+.status-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 999px; padding: 6px 9px;
+  background: #eaf3ff; color: #2c64a5;
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.platform-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.platform-btn {
+  border: 0; border-radius: 12px; background: #f47721; color: #fff;
+  padding: 11px 15px; font-weight: 800; cursor: pointer;
+}
+.platform-btn:hover { filter: brightness(.96); }
+.platform-btn.danger { background: #a52e2e; }
+.platform-btn.secondary {
+  background: #fff; color: #3b2c2c; border: 1px solid #e6d8cd;
+}
+.empty-state {
+  text-align: center; padding: 25px;
+  background: #fff2e7; border-radius: 16px; color: #776a68;
+}
+.demo-message {
+  min-height: 20px; color: #247647;
+  font-size: 13px; font-weight: 700;
+}
+@media (max-width: 900px) {
+  .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .platform-grid { grid-template-columns: 1fr; }
+  .platform-head { display: block; }
+  .platform-head h1 { font-size: 28px; }
+  .panel-card { padding: 15px; }
+  .order-card { padding: 13px; }
+  .order-card-head { align-items: flex-start; }
+  .platform-actions { gap: 7px; }
+  .platform-btn { padding: 9px 11px; font-size: 12px; }
+}
